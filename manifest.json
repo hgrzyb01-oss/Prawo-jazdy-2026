@@ -13,7 +13,7 @@
   "icons": [
     {
       "src": "./112.png",
-      "sizes": "112x112",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
