@@ -1,0 +1,2519 @@
+```html
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrawoJazdy 2026 — Akademia Teorii i Praktyki (Kat. B)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    /* Pulse ring for engine bay hotspots */
+    @keyframes hotspotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.16); opacity: 0.85; }
+    }
+    .hotspot-btn {
+      animation: hotspotPulse 2.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-blue-600 selection:text-white">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-blue-600/20 shrink-0">
+          L
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight">PrawoJazdy <span class="text-blue-600 dark:text-blue-400">2026</span></span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              Stan prawny: XII 2026
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Akademia Teorii i Praktyki WORD • Kat. B</p>
+        </div>
+      </div>
+
+      <!-- Global Progress & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex items-center gap-3 bg-slate-100 dark:bg-slate-800/80 px-3.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70 text-xs">
+          <div>
+            <span class="text-slate-500 dark:text-slate-400">Pytania:</span>
+            <span id="header-quiz-stat" class="font-bold text-slate-800 dark:text-slate-100 ml-1">0/40</span>
+          </div>
+          <span class="text-slate-300 dark:text-slate-600">|</span>
+          <div>
+            <span class="text-slate-500 dark:text-slate-400">Fiszki 100%:</span>
+            <span id="header-flash-stat" class="font-bold text-emerald-600 dark:text-emerald-400 ml-1">0/25</span>
+          </div>
+        </div>
+
+        <button id="reset-progress-btn" title="Zresetuj postępy nauki" class="p-2.5 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 transition-colors" aria-label="Resetuj postępy">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+
+        <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" aria-label="Przełącz motyw">
+          <!-- Sun icon -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="bg-slate-50/90 dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800/80 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1.5 py-2 min-w-max">
+        <button data-tab="theory" class="nav-tab active-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>1. Teoria i Egzamin WORD</span>
+        </button>
+        <button data-tab="flashcards" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>2. Fiszki 3D</span>
+        </button>
+        <button data-tab="practical" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>3. Egzamin Praktyczny</span>
+        </button>
+        <button data-tab="cheatsheet" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>4. Zmiany 2026 & Ściągawka</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Notification Toast (replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Zresetować wszystkie postępy?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Spowoduje to wyczyszczenie zapisanych wyników z pytań testowych, statusów fiszek oraz odhaczonych zadań praktycznych.</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Anuluj</button>
+        <button id="confirm-accept" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors">Tak, wyczyść</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: THEORY & WORD EXAM SIMULATOR                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-theory" class="tab-content space-y-6">
+      <!-- Mode Switcher & Stats Banner -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Baza Pytań i Egzamin Teoretyczny WORD</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Ćwicz działami z natychmiastowym wyjaśnieniem lub sprawdź się w pełnym symulatorze egzaminu państwowego (32 pytania, 25 min, próg 68/74 pkt).</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button id="mode-study-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow-sm shadow-blue-600/25 transition-all">
+              Tryb Nauki (Działy)
+            </button>
+            <button id="mode-exam-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-all flex items-center gap-2">
+              <span>Egzamin Państwowy WORD</span>
+              <span class="px-2 py-0.5 text-[11px] rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300 font-extrabold">32 pytań</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Study Categories Bar (visible in Study Mode) -->
+        <div id="study-filters" class="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2" id="category-pills"></div>
+        </div>
+      </div>
+
+      <!-- STUDY MODE INTERFACE -->
+      <div id="study-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Question List Sidebar (Desktop) / Compact Selector (Mobile) -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col max-h-[640px]">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lista pytań (<span id="filtered-count">0</span>)</span>
+            <span id="category-accuracy" class="text-xs font-semibold text-blue-600 dark:text-blue-400"></span>
+          </div>
+          <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 overflow-y-auto pr-1 pb-1"></div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Poprawna</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Błędna</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700 inline-block"></span> Nierozwiązana</span>
+          </div>
+        </div>
+
+        <!-- Active Study Question Card -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <!-- Metadata badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-category-badge" class="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70"></span>
+                <span id="q-points-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70"></span>
+                <span id="q-new2026-badge" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">NOWOŚĆ 2026</span>
+              </div>
+              <span id="q-index-label" class="text-xs font-bold text-slate-400">Pytanie 1 / 40</span>
+            </div>
+
+            <!-- Visual SVG Container (if question has sign or intersection diagram) -->
+            <div id="q-visual-box" class="hidden mb-5 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col items-center justify-center">
+              <div id="q-svg-render" class="max-w-full flex items-center justify-center"></div>
+              <p id="q-svg-caption" class="text-xs text-slate-500 dark:text-slate-400 mt-2 text-center font-medium"></p>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-text" class="text-lg sm:text-xl font-bold leading-snug text-slate-900 dark:text-white mb-6"></h2>
+
+            <!-- Answer Options -->
+            <div id="q-options" class="space-y-3"></div>
+
+            <!-- Legal Explanation Box -->
+            <div id="q-explanation" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border transition-all">
+              <div class="flex items-start gap-3">
+                <div id="q-exp-icon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm"></div>
+                <div>
+                  <h4 id="q-exp-title" class="font-bold text-sm sm:text-base"></h4>
+                  <p id="q-exp-body" class="text-sm mt-1 leading-relaxed opacity-95"></p>
+                  <p id="q-exp-law" class="text-xs font-semibold mt-2 opacity-80"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation -->
+          <div class="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button id="prev-q-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition-colors">
+              ← Poprzednie
+            </button>
+            <button id="next-q-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors">
+              Następne pytanie →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM SIMULATOR INTERFACE (Hidden by default) -->
+      <div id="exam-workspace" class="hidden">
+        <!-- Exam Intro / Start Screen -->
+        <div id="exam-intro-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 max-w-3xl mx-auto text-center shadow-sm">
+          <div class="w-16 h-16 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h2 class="text-2xl font-extrabold mb-2">Symulator Egzaminu Państwowego WORD (Kat. B)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-6">
+            Zasady identyczne jak w ośrodku egzaminowania: brak możliwości powrotu do poprzedniego pytania, łączny czas 25 minut, waga punktowa 3, 2 lub 1 pkt zależnie od znaczenia dla bezpieczeństwa ruchu.
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 text-left">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Liczba pytań</div>
+              <div class="text-lg font-extrabold mt-0.5">32 pytania</div>
+              <div class="text-[11px] text-slate-500">20 podst. + 12 spec.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Czas trwania</div>
+              <div class="text-lg font-extrabold mt-0.5">25 minut</div>
+              <div class="text-[11px] text-slate-500">Odliczanie na żywo</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Maks. punktów</div>
+              <div class="text-lg font-extrabold mt-0.5">74 pkt</div>
+              <div class="text-[11px] text-slate-500">Wagi: 3, 2, 1 pkt</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70">
+              <div class="text-xs text-emerald-700 dark:text-emerald-400">Próg zaliczenia</div>
+              <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">68 pkt</div>
+              <div class="text-[11px] text-emerald-600/80 dark:text-emerald-400/80">Min. 91.9% punktów</div>
+            </div>
+          </div>
+          <button id="start-exam-btn" class="px-8 py-3.5 rounded-xl text-base font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25 transition-all">
+            Rozpocznij Egzamin Państwowy
+          </button>
+        </div>
+
+        <!-- Active Exam Runner -->
+        <div id="exam-runner-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 max-w-4xl mx-auto shadow-sm">
+          <!-- Top WORD Status Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+              <span id="exam-part-badge" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">Część podstawowa</span>
+              <span id="exam-progress-text" class="text-sm font-bold">Pytanie 1 / 32</span>
+              <span id="exam-weight-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Wartość: 3 pkt</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm">
+                <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="exam-timer">25:00</span>
+              </div>
+              <button id="abort-exam-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 transition-colors">
+                Zakończ
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+            <div id="exam-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 3%"></div>
+          </div>
+
+          <!-- Visual SVG -->
+          <div id="exam-visual-box" class="hidden mb-5 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col items-center justify-center">
+            <div id="exam-svg-render"></div>
+            <p id="exam-svg-caption" class="text-xs text-slate-500 dark:text-slate-400 mt-2 text-center"></p>
+          </div>
+
+          <h3 id="exam-q-text" class="text-lg sm:text-xl font-bold leading-snug mb-6"></h3>
+          <div id="exam-options" class="space-y-3"></div>
+
+          <div class="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+            <button id="exam-next-btn" disabled class="px-6 py-3 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white transition-all">
+              Zatwierdź i przejdź dalej →
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam Summary Report -->
+        <div id="exam-result-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 max-w-4xl mx-auto shadow-sm space-y-6">
+          <div id="exam-verdict-banner" class="p-6 rounded-2xl text-center border"></div>
+          <div>
+            <h3 class="text-lg font-bold mb-3">Przegląd udzielonych odpowiedzi i błędów</h3>
+            <div id="exam-review-list" class="space-y-3 max-h-[480px] overflow-y-auto pr-1"></div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button id="retry-exam-btn" class="px-6 py-3 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors">
+              Rozpocznij kolejny egzamin
+            </button>
+            <button id="back-to-study-btn" class="px-6 py-3 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+              Wróć do nauki działami
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: 3D FLASHCARDS WITH SPACED REPETITION                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-flashcards" class="tab-content hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Fiszki 3D — Algorytm Powtórek</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Kliknij kartę (lub naciśnij <kbd class="px-1.5 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Spację</kbd>), aby zobaczyć odpowiedź. Oceń poziom opanowania.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Opanowanie talii</div>
+              <div id="deck-mastery-label" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">0% (0/0)</div>
+            </div>
+            <div class="w-28 h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="deck-mastery-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deck Selector Pills -->
+        <div id="flashcard-decks" class="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 3D Card Stage -->
+      <div class="max-w-2xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
+          <span id="fc-counter">Karta 1 z 10</span>
+          <span id="fc-status-badge" class="px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Nowa karta</span>
+        </div>
+
+        <!-- Card Container -->
+        <div id="flashcard-wrapper" class="perspective-1000 cursor-pointer select-none h-[340px] sm:h-[370px]">
+          <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+            <!-- FRONT -->
+            <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-deck-tag" class="px-3 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"></span>
+                <span class="text-xs text-slate-400 flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  Kliknij, aby obrócić
+                </span>
+              </div>
+
+              <div class="my-auto flex flex-col items-center justify-center text-center px-2">
+                <div id="fc-front-svg" class="mb-4 hidden"></div>
+                <h3 id="fc-front-text" class="text-xl sm:text-2xl font-extrabold leading-snug text-slate-900 dark:text-white"></h3>
+              </div>
+
+              <div class="text-center text-xs text-slate-400">Pytanie / Pojęcie</div>
+            </div>
+
+            <!-- BACK -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-900 text-white rounded-3xl border-2 border-blue-500/40 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">Odpowiedź i zasada</span>
+                <span class="text-xs text-slate-400">Kliknij, aby wrócić</span>
+              </div>
+
+              <div class="my-auto text-center px-2 space-y-3 overflow-y-auto max-h-[220px]">
+                <p id="fc-back-text" class="text-base sm:text-lg font-bold leading-relaxed text-white"></p>
+                <p id="fc-back-note" class="text-xs sm:text-sm text-slate-300 bg-white/5 p-3 rounded-xl border border-white/10"></p>
+              </div>
+
+              <div class="text-center text-xs text-blue-300/80 font-medium">Oceń swoją wiedzę poniżej</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spaced Repetition Controls -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <button data-rate="hard" class="fc-rate-btn p-3 sm:p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/80 text-rose-700 dark:text-rose-300 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1">
+            <span>Jeszcze nie umiem</span>
+            <span class="text-[11px] font-normal opacity-80">Powtórz wkrótce</span>
+          </button>
+          <button data-rate="medium" class="fc-rate-btn p-3 sm:p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800/80 text-amber-800 dark:text-amber-300 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1">
+            <span>W trakcie</span>
+            <span class="text-[11px] font-normal opacity-80">Wymaga utrwalenia</span>
+          </button>
+          <button data-rate="mastered" class="fc-rate-btn p-3 sm:p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/80 text-emerald-700 dark:text-emerald-300 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1">
+            <span>Umiem na 100%</span>
+            <span class="text-[11px] font-normal opacity-80">Opanowane</span>
+          </button>
+        </div>
+
+        <!-- Prev / Next Card Arrows -->
+        <div class="flex items-center justify-between pt-2">
+          <button id="fc-prev-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            ← Poprzednia fiszka
+          </button>
+          <button id="fc-next-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Następna fiszka →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: PRACTICAL EXAM SIMULATOR & CHECKLIST                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-practical" class="tab-content hidden space-y-6">
+      <!-- Header & Random Draw Simulator -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Egzamin Praktyczny WORD — Obsługa i Zadania</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Na początku egzaminu system losuje 1 element z płynów/sygnału oraz 1 element ze świateł pojazdu (masz 5 minut na ich sprawdzenie).</p>
+          </div>
+          <button id="draw-practical-btn" class="px-5 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-600/20 transition-all shrink-0 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            <span>Wylosuj zestaw egzaminacyjny (2 zadania)</span>
+          </button>
+        </div>
+
+        <!-- Drawn Tasks Box -->
+        <div id="drawn-tasks-banner" class="hidden mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Part 1: Interactive Engine Bay & Lights Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive SVG Diagram -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-lg font-bold">Schemat Komory Silnika i Oświetlenia</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Kliknij punkt na schemacie</span>
+          </div>
+
+          <div class="rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2 sm:p-4 flex items-center justify-center overflow-hidden">
+            <svg id="car-inspection-svg" viewBox="0 0 640 420" class="w-full h-auto max-h-[410px] select-none">
+              <!-- Car Front Outline -->
+              <defs>
+                <linearGradient id="hoodGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+              </defs>
+              <!-- Body silhouette -->
+              <path d="M90,95 Q320,45 550,95 L575,270 Q575,335 510,350 L130,350 Q65,335 65,270 Z" fill="url(#hoodGrad)" stroke="#475569" stroke-width="3"/>
+              <!-- Engine bay inner cutout -->
+              <rect x="135" y="105" width="370" height="195" rx="24" fill="#0f172a" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+              <!-- Engine Block -->
+              <rect x="245" y="135" width="150" height="125" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text x="320" y="195" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">SILNIK</text>
+              <text x="320" y="213" text-anchor="middle" fill="#64748b" font-size="10">1.5 / 1.0 BENZYNA</text>
+
+              <!-- Radiator / Front grille -->
+              <rect x="195" y="315" width="250" height="22" rx="8" fill="#020617" stroke="#475569" stroke-width="1.5"/>
+              <text x="320" y="330" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">TABLICA REJESTRACYJNA & KLAKSON</text>
+
+              <!-- Headlights Left & Right -->
+              <path d="M82,255 L155,275 L145,315 L75,295 Z" fill="#fef08a" fill-opacity="0.25" stroke="#facc15" stroke-width="2"/>
+              <path d="M558,255 L485,275 L495,315 L565,295 Z" fill="#fef08a" fill-opacity="0.25" stroke="#facc15" stroke-width="2"/>
+
+              <!-- Rear Light Bar Strip at Top for Reference -->
+              <rect x="145" y="20" width="350" height="36" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+              <text x="320" y="42" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">TYŁ POJAZDU: STOP • COFANIA • PRZECIWMGŁOWE • TABLICA</text>
+
+              <!-- Interactive Hotspots (rendered dynamically or static circles with data-id) -->
+              <!-- 1. Oil Dipstick -->
+              <g class="car-hotspot cursor-pointer" data-part="oil">
+                <circle cx="285" cy="235" r="18" fill="#f59e0b" fill-opacity="0.25"/>
+                <circle cx="285" cy="235" r="11" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                <text x="285" y="239" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>
+              </g>
+              <!-- 2. Coolant -->
+              <g class="car-hotspot cursor-pointer" data-part="coolant">
+                <circle cx="185" cy="155" r="18" fill="#ec4899" fill-opacity="0.25"/>
+                <circle cx="185" cy="155" r="11" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+                <text x="185" y="159" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">2</text>
+              </g>
+              <!-- 3. Brake Fluid -->
+              <g class="car-hotspot cursor-pointer" data-part="brake">
+                <circle cx="445" cy="135" r="18" fill="#ef4444" fill-opacity="0.25"/>
+                <circle cx="445" cy="135" r="11" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+                <text x="445" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">3</text>
+              </g>
+              <!-- 4. Washer Fluid -->
+              <g class="car-hotspot cursor-pointer" data-part="washer">
+                <circle cx="455" cy="255" r="18" fill="#3b82f6" fill-opacity="0.25"/>
+                <circle cx="455" cy="255" r="11" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+                <text x="455" y="259" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>
+              </g>
+              <!-- 5. Horn -->
+              <g class="car-hotspot cursor-pointer" data-part="horn">
+                <circle cx="320" cy="300" r="18" fill="#8b5cf6" fill-opacity="0.25"/>
+                <circle cx="320" cy="300" r="11" fill="#8b5cf6" stroke="#fff" stroke-width="2"/>
+                <text x="320" y="304" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">5</text>
+              </g>
+              <!-- 6. Front Lights -->
+              <g class="car-hotspot cursor-pointer" data-part="front_lights">
+                <circle cx="115" cy="285" r="18" fill="#eab308" fill-opacity="0.3"/>
+                <circle cx="115" cy="285" r="11" fill="#eab308" stroke="#fff" stroke-width="2"/>
+                <text x="115" y="289" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">6</text>
+              </g>
+              <!-- 7. Blinkers & Hazard -->
+              <g class="car-hotspot cursor-pointer" data-part="blinkers">
+                <circle cx="525" cy="285" r="18" fill="#f97316" fill-opacity="0.3"/>
+                <circle cx="525" cy="285" r="11" fill="#f97316" stroke="#fff" stroke-width="2"/>
+                <text x="525" y="289" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">7</text>
+              </g>
+              <!-- 8. Rear Lights (Stop, Reverse, Fog, Plate) -->
+              <g class="car-hotspot cursor-pointer" data-part="rear_lights">
+                <circle cx="170" cy="38" r="16" fill="#10b981" fill-opacity="0.3"/>
+                <circle cx="170" cy="38" r="11" fill="#10b981" stroke="#fff" stroke-width="2"/>
+                <text x="170" y="42" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">8</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Quick Pills for All Inspection Items -->
+          <div id="inspection-pills" class="mt-4 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Detailed Inspector Panel -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div id="inspection-detail-card"></div>
+
+          <!-- Cabin Preparation Order -->
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+              Obowiązkowa kolejność przygotowania w kabinie
+            </h3>
+            <ol class="space-y-2 text-xs sm:text-sm">
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span> <span><strong>Fotel:</strong> odległość (wciśnięte sprzęgło do oporu przy lekko ugiętym kolanie) i wysokość.</span></li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">2</span> <span><strong>Zagłówek:</strong> górna krawędź na wysokości czubka głowy.</span></li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span> <span><strong>Lusterka:</strong> boczne (widoczna klamka tylnych drzwi i horyzont) oraz wewnętrzne.</span></li>
+              <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">4</span> <span><strong>Pasy bezpieczeństwa</strong> oraz upewnienie się, że <strong>drzwi są zamknięte</strong>.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2: Yard & City Tasks Checklist + Immediate Failure Errors -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Checklist -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold">Checklista Zadań Egzaminacyjnych (Plac + Miasto)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Odhaczaj opanowane manewry przed egzaminem państwowym</p>
+            </div>
+            <span id="practical-progress-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">0/10</span>
+          </div>
+          <div id="practical-checklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Immediate Failure Red Cards -->
+        <div class="lg:col-span-5 bg-rose-50/70 dark:bg-rose-950/25 rounded-2xl border border-rose-200 dark:border-rose-900/60 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center gap-2.5 text-rose-700 dark:text-rose-400 mb-4">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <h2 class="text-lg font-extrabold">Błędy przerywające egzamin (1. próba)</h2>
+          </div>
+          <p class="text-xs text-rose-800/80 dark:text-rose-300/80 mb-4">
+            Zgodnie z rozporządzeniem, popełnienie poniższych naruszeń skutkuje natychmiastowym wynikiem negatywnym bez możliwości powtórzenia zadania:
+          </p>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+            <li class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-rose-200/80 dark:border-rose-900/50">
+              <strong class="text-rose-600 dark:text-rose-400">Plac manewrowy ("Łuk"):</strong> najechanie kołem na linię ograniczającą pas ruchu lub potrącenie pachołka/tyczki.
+            </li>
+            <li class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-rose-200/80 dark:border-rose-900/50">
+              <strong class="text-rose-600 dark:text-rose-400">Sygnalizacja i znaki:</strong> przejazd na czerwonym świetle, niezatrzymanie się przed znakiem B-20 (STOP), przekroczenie podwójnej ciągłej (P-4).
+            </li>
+            <li class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-rose-200/80 dark:border-rose-900/50">
+              <strong class="text-rose-600 dark:text-rose-400">Piesi i rowerzyści:</strong> nieustąpienie pierwszeństwa pieszemu wchodzącemu lub znajdującemu się na przejściu, wyprzedzanie na/bezpośrednio przed przejściem.
+            </li>
+            <li class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-rose-200/80 dark:border-rose-900/50">
+              <strong class="text-rose-600 dark:text-rose-400">Przejazdy kolejowe:</strong> wjazd przy czerwonym sygnale, zamykających się rogatkach lub bez miejsca do kontynuowania jazdy po drugiej stronie.
+            </li>
+            <li class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-rose-200/80 dark:border-rose-900/50">
+              <strong class="text-rose-600 dark:text-rose-400">Prędkość i pierwszeństwo:</strong> przekroczenie dopuszczalnej prędkości o więcej niż 20 km/h lub wymuszenie pierwszeństwa przejazdu.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: CHEATSHEET & 2026 LAW REFORMS                               -->
+    <!-- ===================================================================== -->
+    <section id="tab-cheatsheet" class="tab-content hidden space-y-6">
+      <!-- 2026 Major Reforms Highlight -->
+      <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-blue-800/40">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-slate-950">AKTUALIZACJA 2026</span>
+          <span class="text-xs text-blue-300 font-medium">Nowelizacja Prawa o ruchu drogowym i Ustawy o kierujących pojazdami</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Kluczowe zmiany w przepisach z 2026 roku</h1>
+        <p class="text-sm text-slate-300 max-w-3xl mb-6">Zestawienie najważniejszych regulacji obowiązujących na egzaminach państwowych w WORD oraz w codziennej jeździe pod koniec 2026 roku.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+            <div class="text-xs font-bold text-amber-300 uppercase mb-1">Od 3 marca 2026 r.</div>
+            <h3 class="font-bold text-base mb-1.5">+50 km/h poza obszarem zabudowanym</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Zatrzymanie prawa jazdy na <strong>3 miesiące</strong> obejmuje teraz również przekroczenie prędkości o ponad 50 km/h na drogach <strong>jednojezdniowych dwukierunkowych</strong> poza obszarem zabudowanym (wcześniej tylko w obszarze zabudowanym).</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+            <div class="text-xs font-bold text-emerald-300 uppercase mb-1">Od 3 marca 2026 r.</div>
+            <h3 class="font-bold text-base mb-1.5">Prawo jazdy kat. B od 17. roku życia</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">17-latek może uzyskać kat. B za pisemną zgodą rodziców. Do ukończenia 18 lat jeździ <strong>wyłącznie w Polsce</strong> oraz przez pierwsze 6 miesięcy (lub do 18. r.ż.) tylko z <strong>opiekunem</strong> na przednim fotelu (min. 25 lat, min. 5 lat kat. B, 0,0‰).</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+            <div class="text-xs font-bold text-sky-300 uppercase mb-1">Od 3 września 2026 r.</div>
+            <h3 class="font-bold text-base mb-1.5">Nowy Okres Próbny (2 lata / do 20 lat)</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Trwa 2 lata (lub do ukończenia 20 lat przez 17-latków). Obowiązuje <strong>bezwzględny limit 0,0 promila</strong> alkoholu. Przekroczenie <strong>12 pkt karnych</strong> = obowiązkowy płatny kurs praktyczny w ODTJ (1 godz.). Przekroczenie <strong>20 pkt</strong> w 1. roku = cofnięcie uprawnień.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+            <div class="text-xs font-bold text-rose-300 uppercase mb-1">Od 21 listopada 2026 r.</div>
+            <h3 class="font-bold text-base mb-1.5">Surowe kary na przejazdach kolejowych</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Wjazd na przejazd przy czerwonym świetle, omijanie rogatek lub wjazd bez miejsca za przejazdem skutkuje <strong>zatrzymaniem prawa jazdy na 3 miesiące</strong>, mandatem 2000 zł (4000 zł w recydywie) oraz 15 pkt karnymi.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+            <div class="text-xs font-bold text-purple-300 uppercase mb-1">Przepisy 2026</div>
+            <h3 class="font-bold text-base mb-1.5">Zakaz driftu i "palenia gumy"</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Celowe wprowadzenie pojazdu w poślizg lub utrata przyczepności kół ("drift", "palenie gumy") na drodze publicznej bez zezwolenia to odrębne wykroczenie zagrożone wysoką grzywną (od 1500 zł) i zatrzymaniem prawa jazdy.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+            <div class="text-xs font-bold text-teal-300 uppercase mb-1">Przepisy 2026</div>
+            <h3 class="font-bold text-base mb-1.5">Obowiązkowe kaski do 16. roku życia</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Dzieci i młodzież do ukończenia 16. roku życia mają obowiązek używania kasku ochronnego podczas jazdy rowerem, hulajnogą elektryczną oraz urządzeniem transportu osobistego (UTO).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speed Limits & Distances Table + Signal Hierarchy -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Speed Limits Table -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <h2 class="text-lg font-extrabold mb-4">Dopuszczalne prędkości w Polsce (Samochód osobowy kat. B)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="py-3 pr-3 font-bold">Rodzaj drogi / Obszar</th>
+                  <th class="py-3 px-3 font-bold">Limit (kat. B)</th>
+                  <th class="py-3 pl-3 font-bold">Z przyczepą</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr>
+                  <td class="py-3 pr-3 font-medium">Strefa zamieszkania (znak D-40)</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg font-extrabold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">20 km/h</span></td>
+                  <td class="py-3 pl-3 text-slate-500">20 km/h</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-medium">Obszar zabudowany (całą dobę, 00:00–24:00)</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg font-extrabold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">50 km/h</span></td>
+                  <td class="py-3 pl-3 text-slate-500">50 km/h</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-medium">Poza obszarem zabudowanym — jednojezdniowa</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg font-extrabold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">90 km/h</span></td>
+                  <td class="py-3 pl-3 text-slate-500">70 km/h</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-medium">Poza zabudowanym — dwujezdniowa (min. 2 pasy w każdą stronę)</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg font-extrabold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">100 km/h</span></td>
+                  <td class="py-3 pl-3 text-slate-500">80 km/h</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-medium">Droga ekspresowa jednojezdniowa</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg font-extrabold bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300">100 km/h</span></td>
+                  <td class="py-3 pl-3 text-slate-500">80 km/h</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-medium">Droga ekspresowa dwujezdniowa</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg font-extrabold bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300">120 km/h</span></td>
+                  <td class="py-3 pl-3 text-slate-500">80 km/h</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-medium">Autostrada</td>
+                  <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg font-extrabold bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300">140 km/h</span></td>
+                  <td class="py-3 pl-3 text-slate-500">80 km/h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300">
+            <strong>Zasada bezpiecznego odstępu (S i A):</strong> Na autostradach i drogach ekspresowych minimalny odstęp w metrach wynosi <strong>połowę aktualnej prędkości</strong> w km/h (np. przy 120 km/h = min. 60 m; przy 140 km/h = min. 70 m). Wyjątek: manewr wyprzedzania.
+          </div>
+        </div>
+
+        <!-- Hierarchy & Exam Traps -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-extrabold mb-3">Hierarchia ważności poleceń i znaków</h2>
+            <ol class="space-y-2.5 text-xs sm:text-sm">
+              <li class="p-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-extrabold flex items-center justify-center shrink-0">1</span>
+                <div><strong>Polecenia osoby kierującej ruchem</strong> (policjant, strażnik graniczny, itp.)</div>
+              </li>
+              <li class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">2</span>
+                <div><strong>Sygnały świetlne</strong> (sygnalizator S-1, S-2, S-3)</div>
+              </li>
+              <li class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0">3</span>
+                <div><strong>Znaki drogowe</strong> (pionowe i poziome)</div>
+              </li>
+              <li class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-600 text-white font-extrabold flex items-center justify-center shrink-0">4</span>
+                <div><strong>Ogólne zasady ruchu</strong> (np. reguła prawej ręki)</div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-extrabold mb-3">Najczęstsze pułapki egzaminacyjne</h2>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">•</span> <span><strong>Zielona strzałka warunkowa (S-2):</strong> bezwzględny obowiązek zatrzymania pojazdu przed sygnalizatorem (nawet gdy nikt nie jedzie i nie idzie!).</span></li>
+              <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">•</span> <span><strong>Strefa zamieszkania (D-40):</strong> pieszy ma pierwszeństwo przed pojazdem na całej szerokości drogi; wyjazd ze strefy to włączanie się do ruchu.</span></li>
+              <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">•</span> <span><strong>Tramwaj na skrzyżowaniu równorzędnym:</strong> ma pierwszeństwo nawet wtedy, gdy nadjeżdża z naszej lewej strony!</span></li>
+              <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">•</span> <span><strong>Korytarz życia:</strong> przy 2 pasach w jednym kierunku — lewy pas zjeżdża w lewo, prawy w prawo. Przy 3 i więcej — lewy w lewo, pozostałe w prawo.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    PrawoJazdy 2026 • Opracowano na podstawie Ustawy Prawo o ruchu drogowym oraz Ustawy o kierujących pojazdami (stan prawny: grudzień 2026 r.).
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                                  -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+       * 1. CRISP INLINE SVG GENERATOR FOR ROAD SIGNS & INTERSECTIONS
+       * --------------------------------------------------------------------- */
+      const SVG_ASSETS = {
+        sign_stop: {
+          caption: 'Znak B-20 „STOP” — obowiązek zatrzymania pojazdu w wyznaczonym miejscu',
+          svg: `<svg width="110" height="110" viewBox="0 0 120 120">
+            <polygon points="37,8 83,8 112,37 112,83 83,112 37,112 8,83 8,37" fill="#dc2626" stroke="#ffffff" stroke-width="5"/>
+            <polygon points="39,12 81,12 108,39 108,81 81,108 39,108 12,81 12,39" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <text x="60" y="70" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-weight="800" font-size="28" letter-spacing="1">STOP</text>
+          </svg>`
+        },
+        sign_yield: {
+          caption: 'Znak A-7 „Ustąp pierwszeństwa” — jedyny znak ostrzegawczy skierowany wierzchołkiem w dół',
+          svg: `<svg width="115" height="105" viewBox="0 0 120 110">
+            <polygon points="10,12 110,12 60,98" fill="#fef08a" stroke="#dc2626" stroke-width="11" stroke-linejoin="round"/>
+          </svg>`
+        },
+        sign_priority: {
+          caption: 'Znak D-1 „Droga z pierwszeństwem”',
+          svg: `<svg width="110" height="110" viewBox="0 0 120 120">
+            <rect x="24" y="24" width="72" height="72" rx="6" transform="rotate(45 60 60)" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <rect x="33" y="33" width="54" height="54" rx="3" transform="rotate(45 60 60)" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+          </svg>`
+        },
+        sign_no_entry: {
+          caption: 'Znak B-2 „Zakaz wjazdu”',
+          svg: `<svg width="110" height="110" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="#dc2626" stroke="#ffffff" stroke-width="3"/>
+            <rect x="22" y="51" width="76" height="18" rx="3" fill="#ffffff"/>
+          </svg>`
+        },
+        sign_no_stopping: {
+          caption: 'Znak B-36 „Zakaz zatrzymywania się” (dotyczy również chodnika, jeśli nie umieszczono tabliczki)',
+          svg: `<svg width="110" height="110" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="#1d4ed8" stroke="#dc2626" stroke-width="12"/>
+            <line x1="25" y1="25" x2="95" y2="95" stroke="#dc2626" stroke-width="11"/>
+            <line x1="95" y1="25" x2="25" y2="95" stroke="#dc2626" stroke-width="11"/>
+          </svg>`
+        },
+        sign_no_parking: {
+          caption: 'Znak B-35 „Zakaz postoju” (dopuszcza unieruchomienie pojazdu do 1 minuty)',
+          svg: `<svg width="110" height="110" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="#1d4ed8" stroke="#dc2626" stroke-width="12"/>
+            <line x1="26" y1="26" x2="94" y2="94" stroke="#dc2626" stroke-width="11"/>
+          </svg>`
+        },
+        sign_no_overtaking: {
+          caption: 'Znak B-25 „Zakaz wyprzedzania” — zabrania kierującym pojazdami silnikowymi wyprzedzania pojazdów silnikowych wielośladowych',
+          svg: `<svg width="110" height="110" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="#ffffff" stroke="#dc2626" stroke-width="12"/>
+            <rect x="33" y="45" width="22" height="32" rx="4" fill="#dc2626"/>
+            <rect x="65" y="45" width="22" height="32" rx="4" fill="#0f172a"/>
+          </svg>`
+        },
+        sign_roundabout: {
+          caption: 'Znak C-12 „Ruch okrężny” (w połączeniu z A-7 oznacza ustąpienie pojazdom na rondzie)',
+          svg: `<svg width="110" height="110" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="#1d4ed8" stroke="#ffffff" stroke-width="3"/>
+            <circle cx="60" cy="60" r="24" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="32 18"/>
+            <polygon points="60,29 70,38 56,41" fill="#ffffff"/>
+            <polygon points="88,73 75,77 80,64" fill="#ffffff"/>
+            <polygon points="32,73 39,63 45,76" fill="#ffffff"/>
+          </svg>`
+        },
+        sign_residential: {
+          caption: 'Znak D-40 „Strefa zamieszkania” — limit 20 km/h, bezwzględne pierwszeństwo pieszych',
+          svg: `<svg width="130" height="95" viewBox="0 0 140 100">
+            <rect x="6" y="6" width="128" height="88" rx="8" fill="#1d4ed8" stroke="#ffffff" stroke-width="3"/>
+            <polygon points="24,48 44,30 64,48" fill="#ffffff"/>
+            <rect x="30" y="48" width="28" height="24" fill="#ffffff"/>
+            <circle cx="94" cy="36" r="6" fill="#ffffff"/>
+            <line x1="94" y1="43" x2="94" y2="62" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <line x1="94" y1="49" x2="84" y2="57" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="94" y1="49" x2="104" y2="57" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="94" y1="62" x2="86" y2="75" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="94" y1="62" x2="102" y2="75" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          </svg>`
+        },
+        sign_railway_cross: {
+          caption: 'Znak G-3 „Krzyż św. Andrzeja przed przejazdem kolejowym jednotorowym”',
+          svg: `<svg width="120" height="95" viewBox="0 0 130 100">
+            <line x1="20" y1="20" x2="110" y2="80" stroke="#dc2626" stroke-width="14" stroke-linecap="round"/>
+            <line x1="110" y1="20" x2="20" y2="80" stroke="#dc2626" stroke-width="14" stroke-linecap="round"/>
+            <line x1="20" y1="20" x2="110" y2="80" stroke="#ffffff" stroke-width="6" stroke-dasharray="14 14"/>
+            <line x1="110" y1="20" x2="20" y2="80" stroke="#ffffff" stroke-width="6" stroke-dasharray="14 14"/>
+          </svg>`
+        },
+        sign_green_arrow: {
+          caption: 'Sygnalizator S-2 z zieloną strzałką warunkową w prawo',
+          svg: `<svg width="95" height="125" viewBox="0 0 100 130">
+            <rect x="18" y="8" width="40" height="114" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <circle cx="38" cy="28" r="12" fill="#ef4444"/>
+            <circle cx="38" cy="65" r="12" fill="#334155"/>
+            <circle cx="38" cy="102" r="12" fill="#334155"/>
+            <rect x="58" y="84" width="32" height="34" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <path d="M65,101 L81,101 M75,94 L82,101 L75,108" stroke="#22c55e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+        },
+        diag_equal_intersection: {
+          caption: 'Schemat: Skrzyżowanie równorzędne (brak znaków ustalających pierwszeństwo). Pojazd A jedzie prosto, B nadjeżdża z prawej strony A.',
+          svg: `<svg width="240" height="180" viewBox="0 0 240 180">
+            <rect x="0" y="0" width="240" height="180" rx="12" fill="#1e293b"/>
+            <rect x="90" y="0" width="60" height="180" fill="#475569"/>
+            <rect x="0" y="60" width="240" height="60" fill="#475569"/>
+            <line x1="120" y1="0" x2="120" y2="55" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+            <line x1="120" y1="125" x2="120" y2="180" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+            <line x1="0" y1="90" x2="85" y2="90" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+            <line x1="155" y1="90" x2="240" y2="90" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+            <!-- Car A (bottom going up) -->
+            <rect x="126" y="132" width="18" height="30" rx="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+            <text x="135" y="151" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">A</text>
+            <path d="M135,128 L135,105" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <!-- Car B (right going left) -->
+            <rect x="172" y="66" width="30" height="18" rx="4" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+            <text x="187" y="79" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">B</text>
+            <path d="M168,75 L145,75" stroke="#fcd34d" stroke-width="2.5"/>
+          </svg>`
+        },
+        diag_tram_intersection: {
+          caption: 'Schemat: Skrzyżowanie równorzędne z ruchem tramwajowym. Samochód A ma tramwaj B po swojej lewej stronie.',
+          svg: `<svg width="240" height="180" viewBox="0 0 240 180">
+            <rect x="0" y="0" width="240" height="180" rx="12" fill="#1e293b"/>
+            <rect x="90" y="0" width="60" height="180" fill="#475569"/>
+            <rect x="0" y="60" width="240" height="60" fill="#475569"/>
+            <!-- Tram tracks -->
+            <line x1="0" y1="86" x2="240" y2="86" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="0" y1="94" x2="240" y2="94" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Car A (bottom going up) -->
+            <rect x="126" y="132" width="18" height="30" rx="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+            <text x="135" y="151" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">A</text>
+            <!-- Tram B (left going right) -->
+            <rect x="22" y="81" width="46" height="18" rx="3" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>
+            <text x="45" y="94" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">TRAM B</text>
+          </svg>`
+        }
+      };
+
+      /* ---------------------------------------------------------------------
+       * 2. COMPREHENSIVE QUESTION BANK (40 QUESTIONS, INCL. 2026 REFORMS)
+       * --------------------------------------------------------------------- */
+      const QUESTIONS = [
+        // --- DZIAŁ 1: PRZEPISY OGÓLNE I ZMIANY 2026 ---
+        {
+          id: 1,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'YESNO',
+          points: 3,
+          is2026: true,
+          text: 'Czy kierowca w okresie próbnym (obowiązującym od 3 września 2026 r.) może prowadzić samochód osobowy, jeżeli badanie wykaże 0,15 promila alkoholu we krwi?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'W okresie próbnym (trwającym 2 lata lub do ukończenia 20. roku życia dla osób, które zdobyły prawo jazdy w wieku 17 lat) obowiązuje bezwzględny limit 0,0 promila alkoholu oraz całkowity zakaz środków działających podobnie.',
+          law: 'Podstawa prawna: Ustawa o kierujących pojazdami (nowelizacja z 2026 r. — okres próbny od 3.09.2026 r.).'
+        },
+        {
+          id: 2,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'ABC',
+          points: 3,
+          is2026: true,
+          text: 'Jakie konsekwencje grożą młodemu kierowcy w okresie próbnym (od 3 września 2026 r.), jeśli przekroczy limit 12 punktów karnych?',
+          options: [
+            'Obowiązkowe ukończenie płatnego kursu praktycznego w zakresie zagrożeń w ruchu drogowym w ODTJ',
+            'Natychmiastowe cofnięcie uprawnień do kierowania pojazdami bez możliwości ponownego egzaminu',
+            'Jedynie pisemne upomnienie od starosty bez dodatkowych obowiązków'
+          ],
+          correct: 0,
+          explanation: 'Od 3 września 2026 r. przekroczenie 12 punktów karnych w okresie próbnym zobowiązuje kierowcę do odbycia 1-godzinnego praktycznego szkolenia z zagrożeń w ruchu drogowym w Ośrodku Doskonalenia Techniki Jazdy (ODTJ). Natomiast przekroczenie 20 punktów w pierwszym roku skutkuje cofnięciem uprawnień.',
+          law: 'Podstawa prawna: Ustawa o kierujących pojazdami (przepisy obowiązujące od 3 września 2026 r.).'
+        },
+        {
+          id: 3,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'ABC',
+          points: 3,
+          is2026: true,
+          text: '17-latek uzyskał prawo jazdy kategorii B w 2026 roku. Na jakich zasadach może prowadzić samochód przed ukończeniem 18. roku życia?',
+          options: [
+            'Wyłącznie na terytorium Polski i tylko w towarzystwie dorosłego opiekuna (min. 25 lat, min. 5 lat kat. B, 0,0‰) na przednim fotelu',
+            'Samodzielnie na terenie całej Unii Europejskiej, wyłącznie w porze dziennej',
+            'Samodzielnie na terenie Polski pod warunkiem oznaczenia pojazdu zielonym listkiem'
+          ],
+          correct: 0,
+          explanation: 'Od 3 marca 2026 r. 17-latkowie mogą uzyskać kat. B za zgodą rodziców. Do ukończenia 18 lat wolno im jeździć wyłącznie w Polsce, a przez pierwsze 6 miesięcy (lub do 18. r.ż.) muszą podróżować z opiekunem spełniającym rygorystyczne wymogi (wiek min. 25 lat, staż kat. B min. 5 lat, brak zakazów, 0,0‰ alkoholu) siedzącym na przednim siedzeniu pasażera.',
+          law: 'Podstawa prawna: Ustawa o kierujących pojazdami (nowelizacja obowiązująca od 3 marca 2026 r.).'
+        },
+        {
+          id: 4,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'YESNO',
+          points: 3,
+          is2026: true,
+          text: 'Czy policjant zatrzyma prawo jazdy na 3 miesiące kierowcy, który przekroczył dopuszczalną prędkość o 55 km/h na drodze jednojezdniowej dwukierunkowej poza obszarem zabudowanym?',
+          options: ['TAK', 'NIE'],
+          correct: 0,
+          explanation: 'Od 3 marca 2026 r. sankcja zatrzymania prawa jazdy na 3 miesiące za przekroczenie prędkości o ponad 50 km/h została rozszerzona z obszaru zabudowanego również na drogi jednojezdniowe dwukierunkowe poza obszarem zabudowanym.',
+          law: 'Podstawa prawna: Art. 135 ust. 1 pkt 2 ustawy Prawo o ruchu drogowym (zmiana od 3 marca 2026 r.).'
+        },
+        {
+          id: 5,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'YESNO',
+          points: 3,
+          is2026: true,
+          text: 'Czy celowe wprowadzenie pojazdu w poślizg („drift”) na drodze publicznej poza zorganizowaną imprezą jest zabronione przepisami Prawa o ruchu drogowym?',
+          options: ['TAK', 'NIE'],
+          correct: 0,
+          explanation: 'Przepisy wprowadzone w 2026 r. wprost zakazują celowego wprowadzania pojazdu w poślizg oraz doprowadzania do utraty styczności z nawierzchnią chociażby jednego z kół („palenie gumy”) na drodze publicznej. Grozi za to wysoka grzywna oraz zatrzymanie prawa jazdy.',
+          law: 'Podstawa prawna: Ustawa Prawo o ruchu drogowym (nowelizacja 2026 r. dot. nielegalnych wyścigów i driftu).'
+        },
+        {
+          id: 6,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'ABC',
+          points: 2,
+          is2026: true,
+          text: 'Kto zgodnie z przepisami obowiązującymi w 2026 roku ma obowiązek używania kasku ochronnego podczas jazdy hulajnogą elektryczną lub rowerem?',
+          options: [
+            'Dzieci i młodzież do ukończenia 16. roku życia',
+            'Wszystkie osoby niezależnie od wieku',
+            'Wyłącznie dzieci do 10. roku życia'
+          ],
+          correct: 0,
+          explanation: 'Nowelizacja przepisów z 2026 r. wprowadziła obowiązek jazdy w kasku ochronnym dla dzieci i młodzieży do ukończenia 16. roku życia poruszających się rowerem, hulajnogą elektryczną lub urządzeniem transportu osobistego (UTO).',
+          law: 'Podstawa prawna: Ustawa Prawo o ruchu drogowym (nowelizacja 2026 r.).'
+        },
+        {
+          id: 7,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          text: 'W jaki sposób kierowcy muszą utworzyć „korytarz życia” na drodze dwujezdniowej o dwóch pasach ruchu w jednym kierunku?',
+          options: [
+            'Kierujący lewym pasem zjeżdżają maksymalnie w lewo, a kierujący prawym pasem maksymalnie w prawo',
+            'Wszyscy kierujący zjeżdżają wyłącznie na prawy pas i pas awaryjny',
+            'Kierujący lewym pasem zjeżdżają w prawo, a prawym w lewo'
+          ],
+          correct: 0,
+          explanation: 'Na jezdni z dwoma pasami ruchu w tym samym kierunku kierujący na lewym pasie mają obowiązek usunąć się jak najbardziej na lewo, a kierujący na prawym pasie jak najbardziej na prawo, tworząc wolny pas pośrodku dla pojazdów uprzywilejowanych.',
+          law: 'Podstawa prawna: Art. 9 ust. 2 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 8,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          text: 'Czy w warunkach normalnej przejrzystości powietrza kierujący samochodem osobowym może używać tylnych świateł przeciwmgłowych?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Tylnych świateł przeciwmgłowych wolno używać wyłącznie wtedy, gdy zmniejszona przejrzystość powietrza ogranicza widoczność na odległość mniejszą niż 50 metrów. W dobrych warunkach oślepiają one kierowców jadących z tyłu.',
+          law: 'Podstawa prawna: Art. 30 ust. 3 ustawy Prawo o ruchu drogowym.'
+        },
+
+        // --- DZIAŁ 2: PIERWSZEŃSTWO I SKRZYŻOWANIA ---
+        {
+          id: 9,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          visual: 'diag_equal_intersection',
+          text: 'W przedstawionej sytuacji na skrzyżowaniu równorzędnym kierujący pojazdem A zamierza jechać prosto. Jak powinien się zachować?',
+          options: [
+            'Ustąpić pierwszeństwa pojazdowi B nadjeżdżającemu z prawej strony',
+            'Prjechać pierwszy, ponieważ jedzie prosto',
+            'Wymusić przejazd używając sygnału dźwiękowego'
+          ],
+          correct: 0,
+          explanation: 'Na skrzyżowaniu równorzędnym obowiązuje reguła prawej ręki — kierujący pojazdem A musi ustąpić pierwszeństwa pojazdowi B nadjeżdżającemu z jego prawej strony.',
+          law: 'Podstawa prawna: Art. 25 ust. 1 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 10,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          visual: 'diag_tram_intersection',
+          text: 'W przedstawionej sytuacji na skrzyżowaniu równorzędnym kierujący samochodem osobowym A ma pierwszeństwo przed tramwajem B?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Na skrzyżowaniu równorzędnym (bez znaków ustalających pierwszeństwo) pojazd szynowy (tramwaj) ma pierwszeństwo przed innymi pojazdami niezależnie od tego, z której strony nadjeżdża!',
+          law: 'Podstawa prawna: Art. 25 ust. 2 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 11,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          visual: 'sign_green_arrow',
+          text: 'Czy widząc zieloną strzałkę na sygnalizatorze S-2 możesz skręcić w prawo bez zatrzymywania pojazdu, jeśli na przejściu nie ma pieszych?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Sygnał S-2 (zielona strzałka) zezwala na warunkowy skręt dopiero PO uprzednim bezwzględnym zatrzymaniu pojazdu przed sygnalizatorem i upewnieniu się, że nie spowoduje to utrudnienia ruchu innym uczestnikom.',
+          law: 'Podstawa prawna: § 96 ust. 3 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        },
+        {
+          id: 12,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          text: 'Zbliżasz się do przejścia dla pieszych. Zauważasz pieszego, który właśnie wchodzi na przejście. Jak musisz się zachować?',
+          options: [
+            'Zmniejszyć prędkość tak, aby nie narazić pieszego na niebezpieczeństwo i ustąpić mu pierwszeństwa',
+            'Przyspieszyć, aby zdążyć przejechać zanim pieszy dojdzie do środka jezdni',
+            'Zatrzymać się tylko wtedy, gdy pieszy podniesie rękę'
+          ],
+          correct: 0,
+          explanation: 'Pieszy wchodzący na przejście dla pieszych ma pierwszeństwo przed pojazdem (z wyjątkiem tramwaju). Kierujący zbliżający się do przejścia musi zachować szczególną ostrożność i ustąpić pierwszeństwa pieszemu zarówno znajdującemu się na przejściu, jak i na nie wchodzącemu.',
+          law: 'Podstawa prawna: Art. 13 ust. 1a oraz Art. 26 ust. 1 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 13,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          text: 'Czy na drodze z dwoma pasami ruchu w tym samym kierunku, gdy z powodu zatoru kończy się prawy pas, masz obowiązek wpuścić jeden pojazd z pasa kończącego się (jazda na suwak)?',
+          options: ['TAK', 'NIE'],
+          correct: 0,
+          explanation: 'W warunkach znacznego zmniejszenia prędkości (korku), kierujący jadący pasem kontynuowanym ma prawny obowiązek umożliwić zmianę pasa jednemu pojazdowi dojeżdżającemu do końca pasa zanikającego.',
+          law: 'Podstawa prawna: Art. 22 ust. 4a ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 14,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          text: 'Kto ma pierwszeństwo podczas wyjeżdżania ze strefy zamieszkania na drogę publiczną?',
+          options: [
+            'Pojazdy poruszające się drogą, na którą wjeżdżasz — wyjazd ze strefy zamieszkania to włączanie się do ruchu',
+            'Pojazd wyjeżdżający ze strefy zamieszkania, jeśli nadjeżdża z prawej strony',
+            'Zawsze pojazd większy gabarytowo'
+          ],
+          correct: 0,
+          explanation: 'Wyjazd ze strefy zamieszkania (znak D-41) jest traktowany jako włączanie się do ruchu, dlatego kierujący musi ustąpić pierwszeństwa wszystkim innym uczestnikom ruchu.',
+          law: 'Podstawa prawna: Art. 17 ust. 1 pkt 1 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 15,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          text: 'Czy wolno wyprzedzać inny pojazd bezpośrednio przed przejściem dla pieszych, na którym ruch nie jest kierowany?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Wyprzedzanie pojazdu na przejściu dla pieszych i bezpośrednio przed nim jest surowo zabronione (z wyjątkiem przejść, na których ruch jest kierowany). Jest to jedno z najgroźniejszych wykroczeń (1500 zł mandatu i 15 pkt karnych).',
+          law: 'Podstawa prawna: Art. 26 ust. 3 pkt 1 ustawy Prawo o ruchu drogowym.'
+        },
+
+        // --- DZIAŁ 3: ZNAKI I SYGNAŁY DROGOWE ---
+        {
+          id: 16,
+          category: 'Znaki i sygnały drogowe',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          visual: 'sign_stop',
+          text: 'Gdzie musisz zatrzymać pojazd widząc ten znak, jeżeli przed skrzyżowaniem nie wyznaczono linii bezwzględnego zatrzymania (P-12)?',
+          options: [
+            'W miejscu, w którym masz zapewnioną widoczność drogi z pierwszeństwem, nie utrudniając ruchu na niej',
+            'Dokładnie na wysokości słupka ze znakiem B-20',
+            'Zatrzymanie nie jest konieczne, jeśli nie widać innych pojazdów'
+          ],
+          correct: 0,
+          explanation: 'Znak B-20 „STOP” nakazuje bezwzględne zatrzymanie pojazdu na linii P-12, a w razie jej braku — w takim miejscu, w którym kierujący może upewnić się, że nie utrudni ruchu na drodze z pierwszeństwem.',
+          law: 'Podstawa prawna: § 21 ust. 1–2 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        },
+        {
+          id: 17,
+          category: 'Znaki i sygnały drogowe',
+          type: 'YESNO',
+          points: 2,
+          is2026: false,
+          visual: 'sign_no_stopping',
+          text: 'Czy ten znak zakazuje zatrzymania pojazdu na okres krótszy niż 1 minuta w celu wysadzenia pasażera?',
+          options: ['TAK', 'NIE'],
+          correct: 0,
+          explanation: 'Znak B-36 „Zakaz zatrzymywania się” zabrania jakiegokolwiek unieruchomienia pojazdu niewynikającego z warunków lub przepisów ruchu drogowego — nawet na kilka sekund.',
+          law: 'Podstawa prawna: § 28 ust. 2 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        },
+        {
+          id: 18,
+          category: 'Znaki i sygnały drogowe',
+          type: 'YESNO',
+          points: 2,
+          is2026: false,
+          visual: 'sign_no_overtaking',
+          text: 'Czy za tym znakiem wolno Ci wyprzedzić rowerzystę lub motorower jednośladowy?',
+          options: ['TAK', 'NIE'],
+          correct: 0,
+          explanation: 'Znak B-25 „Zakaz wyprzedzania” zabrania kierującym pojazdami silnikowymi wyprzedzania pojazdów silnikowych wielośladowych. Wyprzedzanie roweru, motoroweru czy motocykla jednośladowego (przy zachowaniu min. 1 m odstępu) jest dozwolone.',
+          law: 'Podstawa prawna: § 23 ust. 1 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        },
+        {
+          id: 19,
+          category: 'Znaki i sygnały drogowe',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          visual: 'sign_roundabout',
+          text: 'Zbliżasz się do skrzyżowania oznaczonego znakiem C-12 „Ruch okrężny” bez znaku A-7 „Ustąp pierwszeństwa” przed wjazdem. Kto ma pierwszeństwo?',
+          options: [
+            'Pojazd wjeżdżający na skrzyżowanie (reguła prawej ręki), ponieważ brakuje znaku A-7',
+            'Pojazdy znajdujące się już na obwiedni ronda',
+            'Zawsze pojazdy komunikacji miejskiej'
+          ],
+          correct: 0,
+          explanation: 'Sam znak C-12 określa jedynie kierunek ruchu wokół wyspy. Dopiero umieszczenie przed wjazdem znaku A-7 sprawia, że pojazdy na rondzie mają pierwszeństwo. Bez znaku A-7 jest to skrzyżowanie równorzędne!',
+          law: 'Podstawa prawna: § 36 ust. 1 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        },
+        {
+          id: 20,
+          category: 'Znaki i sygnały drogowe',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          visual: 'sign_residential',
+          text: 'Jaka maksymalna prędkość obowiązuje na obszarze oznaczonym tym znakiem?',
+          options: [
+            '20 km/h',
+            '30 km/h',
+            '50 km/h'
+          ],
+          correct: 0,
+          explanation: 'W strefie zamieszkania (znak D-40) dopuszczalna prędkość pojazdu wynosi 20 km/h, piesi mogą korzystać z całej szerokości drogi i mają pierwszeństwo przed pojazdem, a parkować wolno tylko w wyznaczonych miejscach.',
+          law: 'Podstawa prawna: Art. 20 ust. 2 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 21,
+          category: 'Znaki i sygnały drogowe',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          text: 'Policjant kierujący ruchem stoi przodem do nadjeżdżającego pojazdu i ma ręce opuszczone w dół. Co oznacza ten sygnał?',
+          options: [
+            'Zakaz wjazdu na skrzyżowanie (odpowiednik światła czerwonego)',
+            'Zezwolenie na wjazd na skrzyżowanie',
+            'Nakaz natychmiastowego przyspieszenia'
+          ],
+          correct: 0,
+          explanation: 'Postawa policjanta przodem lub tyłem do nadjeżdżających pojazdów oznacza zakaz wjazdu na skrzyżowanie lub wejścia na przejście. Wjazd dozwolony jest tylko wtedy, gdy policjant stoi bokiem.',
+          law: 'Podstawa prawna: § 108 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        },
+        {
+          id: 22,
+          category: 'Znaki i sygnały drogowe',
+          type: 'YESNO',
+          points: 2,
+          is2026: false,
+          visual: 'sign_no_parking',
+          text: 'Czy za znakiem B-35 „Zakaz postoju” wolno Ci zatrzymać samochód na 45 sekund w celu rozładowania bagażu?',
+          options: ['TAK', 'NIE'],
+          correct: 0,
+          explanation: 'Znak B-35 zabrania postoju pojazdu, czyli unieruchomienia trwającego dłużej niż 1 minutę. Zatrzymanie do 1 minuty jest dozwolone (o ile nie ma tabliczki wskazującej inny czas).',
+          law: 'Podstawa prawna: § 28 ust. 1 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        },
+
+        // --- DZIAŁ 4: PRĘDKOŚĆ I ODSTĘPY ---
+        {
+          id: 23,
+          category: 'Prędkość i odstępy',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'Jaka jest dopuszczalna prędkość samochodu osobowego na drodze ekspresowej dwujezdniowej?',
+          options: [
+            '120 km/h',
+            '140 km/h',
+            '100 km/h'
+          ],
+          correct: 0,
+          explanation: 'Dopuszczalna prędkość samochodu osobowego wynosi: 140 km/h na autostradzie, 120 km/h na drodze ekspresowej dwujezdniowej oraz 100 km/h na drodze ekspresowej jednojezdniowej.',
+          law: 'Podstawa prawna: Art. 20 ust. 1a ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 24,
+          category: 'Prędkość i odstępy',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'Jaka maksymalna prędkość obowiązuje samochód osobowy w obszarze zabudowanym o godzinie 2:00 w nocy (jeśli znaki nie stanowią inaczej)?',
+          options: [
+            '50 km/h',
+            '60 km/h',
+            '70 km/h'
+          ],
+          correct: 0,
+          explanation: 'W Polsce dopuszczalna prędkość w obszarze zabudowanym wynosi 50 km/h przez całą dobę (nie ma już podwyższenia limitu do 60 km/h w godzinach nocnych).',
+          law: 'Podstawa prawna: Art. 20 ust. 1 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 25,
+          category: 'Prędkość i odstępy',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          text: 'Jedziesz autostradą z prędkością 130 km/h. Jaki minimalny odstęp w metrach musisz zachować od poprzedzającego pojazdu (poza manewrem wyprzedzania)?',
+          options: [
+            '65 metrów',
+            '130 metrów',
+            '35 metrów'
+          ],
+          correct: 0,
+          explanation: 'Na autostradach i drogach ekspresowych minimalny odstęp od poprzedzającego pojazdu wyrażony w metrach wynosi połowę aktualnej prędkości pojazdu (130 / 2 = 65 m).',
+          law: 'Podstawa prawna: Art. 19 ust. 3a ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 26,
+          category: 'Prędkość i odstępy',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'Jaka jest dopuszczalna prędkość samochodu osobowego ciągnącego przyczepę lekką na autostradzie?',
+          options: [
+            '80 km/h',
+            '100 km/h',
+            '120 km/h'
+          ],
+          correct: 0,
+          explanation: 'Zespół pojazdów (samochód osobowy z przyczepą) poza obszarem zabudowanym może poruszać się maksymalnie z prędkością 80 km/h na autostradzie, drodze ekspresowej lub drodze dwujezdniowej o co najmniej dwóch pasach w każdym kierunku (oraz 70 km/h na pozostałych drogach).',
+          law: 'Podstawa prawna: Art. 20 ust. 3 pkt 2 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 27,
+          category: 'Prędkość i odstępy',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'Jaki minimalny odstęp boczny musisz zachować podczas wyprzedzania rowerzysty lub użytkownika hulajnogi elektrycznej?',
+          options: [
+            'Co najmniej 1 metr',
+            'Co najmniej 0,5 metra',
+            'Co najmniej 2 metry'
+          ],
+          correct: 0,
+          explanation: 'Przy wyprzedzaniu roweru, wózka rowerowego, motoroweru, motocykla, hulajnogi elektrycznej, UTO lub kolumny pieszych odstęp boczny nie może być mniejszy niż 1 metr.',
+          law: 'Podstawa prawna: Art. 24 ust. 2 ustawy Prawo o ruchu drogowym.'
+        },
+
+        // --- DZIAŁ 5: PRZEJAZDY KOLEJOWE I TUNELE ---
+        {
+          id: 28,
+          category: 'Przejazdy kolejowe i tunele',
+          type: 'ABC',
+          points: 3,
+          is2026: true,
+          visual: 'sign_railway_cross',
+          text: 'Zgodnie z przepisami obowiązującymi od 21 listopada 2026 r., jaka kara grozi kierującemu za wjazd na przejazd kolejowy przy czerwonym sygnale świetlnym lub podczas opuszczania zapór?',
+          options: [
+            'Zatrzymanie prawa jazdy na 3 miesiące, mandat 2000 zł (4000 zł w recydywie) oraz 15 punktów karnych',
+            'Mandat 500 zł i 6 punktów karnych bez zatrzymywania prawa jazdy',
+            'Wyłącznie pouczenie, jeśli nie doszło do kolizji z pociągiem'
+          ],
+          correct: 0,
+          explanation: 'Od 21 listopada 2026 r. wjazd na przejazd kolejowy po rozpoczęciu opuszczania zapór, przed zakończeniem ich podnoszenia, przy czerwonym świetle sygnalizatora lub bez miejsca do kontynuowania jazdy po drugiej stronie skutkuje zatrzymaniem prawa jazdy na 3 miesiące, mandatem 2000 zł (4000 zł w recydywie) oraz 15 pkt karnymi.',
+          law: 'Podstawa prawna: Ustawa Prawo o ruchu drogowym (nowelizacja obowiązująca od 21 listopada 2026 r.).'
+        },
+        {
+          id: 29,
+          category: 'Przejazdy kolejowe i tunele',
+          type: 'YESNO',
+          points: 3,
+          is2026: true,
+          text: 'Czy wolno wjechać na przejazd kolejowy przy zielonym świetle lub podniesionych rogatkach, jeżeli za przejazdem stoi korek i nie ma miejsca do kontynuowania jazdy?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Wjazd na przejazd kolejowy, gdy po jego drugiej stronie nie ma miejsca do kontynuowania jazdy, jest bezwzględnie zabroniony i od listopada 2026 r. grozi zatrzymaniem prawa jazdy na 3 miesiące oraz mandatem 2000 zł!',
+          law: 'Podstawa prawna: Art. 28 ust. 3 pkt 3 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 30,
+          category: 'Przejazdy kolejowe i tunele',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          text: 'Twój samochód uległ awarii i utknął na przejeździe kolejowym między zamkniętymi rogatkami. Co powinieneś zrobić w pierwszej kolejności po ewakuacji pasażerów?',
+          options: [
+            'Wyłamać rogatkę pojazdem (są zaprojektowane tak, by łatwo się łamały) lub natychmiast zadzwonić pod numer 112 podając numer z żółtej naklejki PLK',
+            'Zostać w aucie i mrugać światłami drogowymi w stronę nadjeżdżającego pociągu',
+            'Czekać spokojnie aż dróżnik otworzy rogatki'
+          ],
+          correct: 0,
+          explanation: 'Jeśli pojazd jest sprawny na tyle, by ruszyć — należy wyłamać rogatkę (ma bezpiecznik wyłamujący). Jeśli pojazd jest unieruchomiony — natychmiast ewakuować wszystkie osoby z auta, zadzwonić pod 112 i podać indywidualny numer identyfikacyjny przejazdu z żółtej naklejki na napędzie rogatki lub krzyżu św. Andrzeja.',
+          law: 'Podstawa prawna: Zasady bezpieczeństwa na przejazdach kolejowo-drogowych PKP PLK / PRD.'
+        },
+        {
+          id: 31,
+          category: 'Przejazdy kolejowe i tunele',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'Jaki minimalny odstęp musisz zachować od poprzedzającego pojazdu podczas zatrzymania w korku wewnątrz tunelu o długości powyżej 500 m poza obszarem zabudowanym?',
+          options: [
+            'Co najmniej 5 metrów',
+            'Co najmniej 50 metrów',
+            'Wystarczy 1 metr'
+          ],
+          correct: 0,
+          explanation: 'W tunelach o długości przekraczającej 500 m poza obszarem zabudowanym kierujący jest obowiązany utrzymywać odstęp od poprzedzającego pojazdu nie mniejszy niż 50 m podczas jazdy oraz nie mniejszy niż 5 m w razie zatrzymania pojazdu.',
+          law: 'Podstawa prawna: Art. 19 ust. 4 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 32,
+          category: 'Przejazdy kolejowe i tunele',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          text: 'Czy w tunelu wolno zawracać lub cofać pojazdem?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Zabrania się zawracania oraz cofania w tunelu, na moście, na wiadukcie oraz na drodze jednokierunkowej.',
+          law: 'Podstawa prawna: Art. 22 ust. 6 pkt 1 oraz Art. 23 ust. 2 ustawy Prawo o ruchu drogowym.'
+        },
+
+        // --- DZIAŁ 6: PIERWSZA POMOC I OBSŁUGA POJAZDU ---
+        {
+          id: 33,
+          category: 'Pierwsza pomoc i obsługa pojazdu',
+          type: 'ABC',
+          points: 3,
+          is2026: false,
+          text: 'Jaki jest prawidłowy stosunek uciśnięć klatki piersiowej do oddechów ratowniczych podczas resuscytacji krążeniowo-oddechowej (RKO) u osoby dorosłej?',
+          options: [
+            '30 uciśnięć na 2 oddechy ratownicze (z częstotliwością 100–120 uciśnięć na minutę)',
+            '15 uciśnięć na 2 oddechy ratownicze',
+            '5 uciśnięć na 1 oddech ratowniczy'
+          ],
+          correct: 0,
+          explanation: 'Standard RKO u osoby dorosłej to 30 uciśnięć środka klatki piersiowej (na głębokość 5–6 cm, tempo 100–120/min) i 2 oddechy ratownicze. Jeśli ratownik nie może lub nie chce wykonywać oddechów, prowadzi same uciśnięcia bez przerw.',
+          law: 'Podstawa prawna: Wytyczne Europejskiej Rady Resuscytacji (ERC).'
+        },
+        {
+          id: 34,
+          category: 'Pierwsza pomoc i obsługa pojazdu',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'Na jaką odległość za pojazdem należy ustawić ostrzegawczy trójkąt odblaskowy w razie awarii samochodu na autostradzie lub drodze ekspresowej?',
+          options: [
+            '100 metrów za pojazdem',
+            '30–50 metrów za pojazdem',
+            'Bezpośrednio za tylnym zderzakiem pojazdu'
+          ],
+          correct: 0,
+          explanation: 'Trójkąt ostrzegawczy ustawia się: na autostradzie lub drodze ekspresowej — w odległości 100 m za pojazdem; poza obszarem zabudowanym (inne drogi) — 30–50 m za pojazdem; w obszarze zabudowanym — za pojazdem lub na nim (do 1 m wysokości).',
+          law: 'Podstawa prawna: Art. 50 ust. 2 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 35,
+          category: 'Pierwsza pomoc i obsługa pojazdu',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'Jaka jest minimalna dopuszczalna głębokość rzeźby bieżnika opony w samochodzie osobowym (w przypadku braku wskaźnika TWI)?',
+          options: [
+            '1,6 mm',
+            '3,0 mm',
+            '0,8 mm'
+          ],
+          correct: 0,
+          explanation: 'Minimalna prawnie dopuszczalna głębokość bieżnika opony samochodu osobowego w Polsce wynosi 1,6 mm (choć dla bezpieczeństwa na mokrej nawierzchni zaleca się wymianę opon letnich przy 3 mm, a zimowych przy 4 mm).',
+          law: 'Podstawa prawna: § 11 ust. 7 pkt 4 Rozporządzenia w sprawie warunków technicznych pojazdów.'
+        },
+        {
+          id: 36,
+          category: 'Pierwsza pomoc i obsługa pojazdu',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          text: 'Czy podczas udzielania pierwszej pomocy poszkodowanemu motocykliście należy zdjąć mu kask, jeżeli jest nieprzytomny i nie oddycha?',
+          options: ['TAK', 'NIE'],
+          correct: 0,
+          explanation: 'Jeżeli poszkodowany motocyklista jest nieprzytomny i nie oddycha (lub wymiotuje/krztusi się), zdjęcie kasku jest konieczne w celu udrożnienia dróg oddechowych i rozpoczęcia resuscytacji (najlepiej w dwie osoby, stabilizując kręgosłup szyjny).',
+          law: 'Podstawa prawna: Zasady kwalifikowanej pierwszej pomocy.'
+        },
+        {
+          id: 37,
+          category: 'Pierwsza pomoc i obsługa pojazdu',
+          type: 'ABC',
+          points: 2,
+          is2026: false,
+          text: 'W jakich warunkach sprawdzamy poziom oleju silnikowego przy pomocy bagnetu (miarki)?',
+          options: [
+            'Na poziomym podłożu, przy wyłączonym i ostudzonym silniku (min. kilka minut po zgaszeniu)',
+            'Na pracującym silniku, aby pompa rozprowadziła olej',
+            'Wyłącznie podczas jazdy pod górę'
+          ],
+          correct: 0,
+          explanation: 'Poziom oleju sprawdzamy na równym, poziomym podłożu kilka minut po wyłączeniu silnika, aby olej spłynął do miski olejowej. Prawidłowy poziom powinien znajdować się pomiędzy znakami MIN i MAX na bagnecie.',
+          law: 'Podstawa prawna: Instrukcja obsługi pojazdu / Kryteria oceny egzaminu praktycznego WORD.'
+        },
+        {
+          id: 38,
+          category: 'Przepisy ogólne i zmiany 2026',
+          type: 'ABC',
+          points: 3,
+          is2026: true,
+          text: 'Od jakiego stężenia alkoholu we krwi sąd orzeka przepadek pojazdu mechanicznego (lub jego równowartości) na rzecz Skarbu Państwa?',
+          options: [
+            'Od co najmniej 1,5 promila alkoholu we krwi (lub od 0,5 promila w razie spowodowania wypadku lub recydywy)',
+            'Od 0,2 promila alkoholu we krwi',
+            'Konfiskata pojazdów została całkowicie zniesiona w 2026 roku'
+          ],
+          correct: 0,
+          explanation: 'Przepisy Kodeksu karnego przewidują przepadek pojazdu mechanicznego prowadzonego przez sprawcę, jeżeli zawartość alkoholu w organizmie wynosiła co najmniej 1,5 promila we krwi (0,75 mg/dm³ w wydychanym powietrzu) lub od 0,5 promila w przypadku spowodowania katastrofy/wypadku lub ponownego prowadzenia w stanie nietrzeźwości.',
+          law: 'Podstawa prawna: Art. 44b Kodeksu karnego.'
+        },
+        {
+          id: 39,
+          category: 'Pierwszeństwo i skrzyżowania',
+          type: 'YESNO',
+          points: 3,
+          is2026: false,
+          text: 'Czy kierujący pojazdem może wjechać na skrzyżowanie, jeżeli na nim lub za nim nie ma miejsca do kontynuowania jazdy?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Kierującemu pojazdem zabrania się wjeżdżania na skrzyżowanie, jeżeli na skrzyżowaniu lub za nim nie ma miejsca do kontynuowania jazdy (blokowanie skrzyżowania).',
+          law: 'Podstawa prawna: Art. 25 ust. 4 pkt 1 ustawy Prawo o ruchu drogowym.'
+        },
+        {
+          id: 40,
+          category: 'Znaki i sygnały drogowe',
+          type: 'YESNO',
+          points: 2,
+          is2026: false,
+          visual: 'sign_no_entry',
+          text: 'Czy widząc znak B-2 „Zakaz wjazdu” możesz wjechać za ten znak w celu dojazdu do swojej posesji znajdującej się 20 metrów dalej?',
+          options: ['TAK', 'NIE'],
+          correct: 1,
+          explanation: 'Znak B-2 „Zakaz wjazdu” zabrania wjazdu wszystkich pojazdów na drogę lub jezdnię od strony jego umieszczenia (najczęściej oznacza jednokierunkowy odcinek drogi z ruchem z naprzeciwka). Nie ma od niego wyjątku dla mieszkańców bez odpowiedniej tabliczki T-22/tekstowej.',
+          law: 'Podstawa prawna: § 17 ust. 1 Rozporządzenia w sprawie znaków i sygnałów drogowych.'
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+       * 3. FLASHCARDS DATA (25 CARDS ACROSS 5 DECKS)
+       * --------------------------------------------------------------------- */
+      const FLASHCARDS = [
+        // Deck 1: Nowości w przepisach 2026
+        { id: 'fc1', deck: 'Nowości w przepisach 2026', front: 'Kiedy wchodzi w życie nowy Okres Próbny i ile trwa?', back: 'Od 3 września 2026 r. Trwa 2 lata (lub do ukończenia 20. roku życia dla kierowców, którzy zdobyli prawo jazdy w wieku 17 lat).', note: 'W okresie próbnym obowiązuje limit 0,0 promila alkoholu.' },
+        { id: 'fc2', deck: 'Nowości w przepisach 2026', front: 'Co grozi młodemu kierowcy za przekroczenie 12 pkt oraz 20 pkt w okresie próbnym (2026)?', back: 'Powyżej 12 pkt: obowiązkowy płatny kurs praktyczny w ODTJ (1 godz.). Powyżej 20 pkt w 1. roku: cofnięcie uprawnień.', note: 'Przepis obowiązuje od 3 września 2026 r.' },
+        { id: 'fc3', deck: 'Nowości w przepisach 2026', front: 'Zasady jazdy dla 17-latka z prawem jazdy kat. B (od 3 marca 2026 r.)', back: 'Jazda wyłącznie po Polsce do 18. r.ż. Przez pierwsze 6 miesięcy (lub do 18 lat) tylko z opiekunem (min. 25 lat, min. 5 lat kat. B, 0,0‰) na przednim fotelu.', note: 'Wymagana pisemna zgoda rodziców lub opiekunów prawnych.' },
+        { id: 'fc4', deck: 'Nowości w przepisach 2026', front: 'Zatrzymanie prawa jazdy za +50 km/h poza obszarem zabudowanym (od 3 marca 2026 r.)', back: 'Dotyczy przekroczenia prędkości o ponad 50 km/h na drogach jednojezdniowych dwukierunkowych poza obszarem zabudowanym — zatrzymanie PJ na 3 miesiące.', note: 'Wcześniej przepis obejmował wyłącznie obszar zabudowany.' },
+        { id: 'fc5', deck: 'Nowości w przepisach 2026', front: 'Kary za wykroczenia na przejazdach kolejowych od 21 listopada 2026 r.', back: 'Zatrzymanie prawa jazdy na 3 miesiące + mandat 2000 zł (4000 zł recydywa) + 15 pkt karnych.', note: 'Dotyczy wjazdu na czerwonym świetle, omijania rogatek oraz wjazdu bez miejsca za przejazdem.' },
+        { id: 'fc6', deck: 'Nowości w przepisach 2026', front: 'Zakaz driftu i „palenia gumy” (2026 r.)', back: 'Celowe wprowadzenie pojazdu w poślizg lub utrata przyczepności kół na drodze publicznej bez zezwolenia jest wykroczeniem (grzywna od 1500 zł + zatrzymanie PJ).', note: 'Przepis ma na celu eliminację nielegalnych spotów i wyścigów.' },
+        { id: 'fc7', deck: 'Nowości w przepisach 2026', front: 'Obowiązek kasku na rowerze i hulajnodze elektrycznej (2026 r.)', back: 'Obowiązkowy dla dzieci i młodzieży do ukończenia 16. roku życia (również na UTO).', note: 'Za brak kasku odpowiada rodzic lub opiekun małoletniego.' },
+
+        // Deck 2: Znaki drogowe (z SVG)
+        { id: 'fc8', deck: 'Znaki drogowe (z SVG)', svg: 'sign_stop', front: 'Znak B-20 — gdzie dokładnie należy zatrzymać pojazd?', back: 'Na linii bezwzględnego zatrzymania P-12, a w razie jej braku — w miejscu zapewniającym dobrą widoczność drogi z pierwszeństwem.', note: 'Bezwzględne zatrzymanie oznacza prędkość 0 km/h (pełne zatrzymanie kół).' },
+        { id: 'fc9', deck: 'Znaki drogowe (z SVG)', svg: 'sign_no_stopping', front: 'Znak B-36 — czego zabrania i czy dotyczy chodnika?', back: 'Zabrania zatrzymywania się (nawet na 1 sekundę). Dotyczy tej strony drogi, po której stoi — w tym także chodnika, jeśli brak tabliczki.', note: 'Nie dotyczy zatrzymania wynikającego z warunków ruchu (np. korek, czerwone światło).' },
+        { id: 'fc10', deck: 'Znaki drogowe (z SVG)', svg: 'sign_no_parking', front: 'Znak B-35 — na jak długo można unieruchomić pojazd?', back: 'Do 1 minuty (zatrzymanie). Postój powyżej 1 minuty jest zabroniony.', note: 'Tabliczka pod znakiem może wskazywać inny dozwolony czas (np. „ponad 15 min”).' },
+        { id: 'fc11', deck: 'Znaki drogowe (z SVG)', svg: 'sign_no_overtaking', front: 'Znak B-25 — kogo wolno wyprzedzać za tym znakiem?', back: 'Wolno wyprzedzać pojazdy jednośladowe (rower, motorower, motocykl bez wózka) oraz pojazdy niesilnikowe (np. zaprzęg).', note: 'Zakaz dotyczy wyprzedzania pojazdów silnikowych wielośladowych.' },
+        { id: 'fc12', deck: 'Znaki drogowe (z SVG)', svg: 'sign_roundabout', front: 'Znak C-12 bez znaku A-7 — kto ma pierwszeństwo?', back: 'Pojazd wjeżdżający na skrzyżowanie (reguła prawej ręki), ponieważ sam znak C-12 nie nadaje pierwszeństwa pojazdom na rondzie.', note: 'W Polsce niemal wszystkie ronda mają przed wjazdem znak A-7 — warto jednak zawsze to sprawdzić!' },
+        { id: 'fc13', deck: 'Znaki drogowe (z SVG)', svg: 'sign_residential', front: 'Znak D-40 — 4 kluczowe zasady w strefie zamieszkania', back: '1. Limit 20 km/h. 2. Pierwszeństwo pieszych na całej szerokości drogi. 3. Parkowanie tylko w wyznaczonych miejscach. 4. Wyjazd = włączanie się do ruchu.', note: 'Progi zwalniające w strefie zamieszkania nie muszą być oznaczane znakami ostrzegawczymi.' },
+
+        // Deck 3: Limity prędkości i odstępy
+        { id: 'fc14', deck: 'Limity prędkości i odstępy', front: 'Limity prędkości dla samochodu osobowego na drogach szybkiego ruchu', back: 'Autostrada: 140 km/h • Ekspresowa dwujezdniowa: 120 km/h • Ekspresowa jednojezdniowa: 100 km/h.', note: 'Z przyczepą na wszystkich tych drogach limit wynosi 80 km/h.' },
+        { id: 'fc15', deck: 'Limity prędkości i odstępy', front: 'Limity prędkości w obszarze zabudowanym i poza nim (zwykłe drogi)', back: 'Obszar zabudowany: 50 km/h (całą dobę) • Poza zabudowanym jednojezdniowa: 90 km/h • Poza zabudowanym dwujezdniowa (min. 2 pasy): 100 km/h.', note: 'Strefa zamieszkania: 20 km/h.' },
+        { id: 'fc16', deck: 'Limity prędkości i odstępy', front: 'Jaki minimalny odstęp obowiązuje na autostradzie i drodze ekspresowej?', back: 'Połowa aktualnej prędkości wyrażona w metrach (np. przy 140 km/h = min. 70 m; przy 100 km/h = min. 50 m).', note: 'Zasada nie obowiązuje podczas manewru wyprzedzania.' },
+        { id: 'fc17', deck: 'Limity prędkości i odstępy', front: 'Odległość ustawienia trójkąta ostrzegawczego w razie awarii', back: 'Autostrada / Ekspresowa: 100 m • Poza obszarem zabudowanym: 30–50 m • Obszar zabudowany: za pojazdem lub na nim (do 1 m wysokości).', note: 'Należy również włączyć światła awaryjne (lub pozycyjne, jeśli awaryjne nie działają).' },
+
+        // Deck 4: Mandaty i punkty karne
+        { id: 'fc18', deck: 'Mandaty i punkty karne', front: 'Mandat za nieustąpienie pierwszeństwa pieszemu lub wyprzedzanie przed przejściem', back: '1500 zł (3000 zł w warunkach recydywy w ciągu 2 lat) oraz 15 punktów karnych.', note: 'Na egzaminie praktycznym powoduje natychmiastowe przerwanie egzaminu.' },
+        { id: 'fc19', deck: 'Mandaty i punkty karne', front: 'Limit punktów karnych dla kierowców ze stażem powyżej 1 roku', back: '24 punkty karne. Przekroczenie skutkuje skierowaniem na ponowny egzamin teoretyczny i praktyczny oraz badania psychologiczne.', note: 'Punkty kasują się po 1 roku od daty opłacenia mandatu.' },
+        { id: 'fc20', deck: 'Mandaty i punkty karne', front: 'Jazda po użyciu alkoholu vs. Stan nietrzeźwości', back: 'Po użyciu: 0,2 – 0,5 promila (wykroczenie: zakaz prowadzenia 6 mies. – 3 lata, grzywna min. 2500 zł). Nietrzeźwość: powyżej 0,5 promila (przestępstwo: zakaz min. 3 lata, przepadek auta od 1,5‰).', note: 'W okresie próbnym obowiązuje limit 0,0 promila!' },
+        { id: 'fc21', deck: 'Mandaty i punkty karne', front: 'Korzystanie z telefonu trzymanego w ręku podczas jazdy', back: 'Mandat 500 zł oraz 12 punktów karnych.', note: 'Dozwolone jest korzystanie wyłącznie z zestawu głośnomówiącego lub słuchawkowego.' },
+
+        // Deck 5: Obsługa techniczna pod maską
+        { id: 'fc22', deck: 'Obsługa techniczna pod maską', front: 'Jak sprawdzić poziom oleju silnikowego na egzaminie?', back: 'Wyjąć bagnet (miarkę), wytrzeć szmatką, włożyć z powrotem do oporu, ponownie wyjąć i odczytać poziom — musi mieścić się między MIN a MAX.', note: 'Silnik musi być wyłączony, a auto stać na równej powierzchni.' },
+        { id: 'fc23', deck: 'Obsługa techniczna pod maską', front: 'Jak sprawdzić poziom płynu chłodniczego i płynu hamulcowego?', back: 'Wzrokowo na półprzezroczystych zbiorniczkach wyrównawczych — poziom musi znajdować się pomiędzy kreskami MIN i MAX (bez odkręcania korka!).', note: 'Odkręcenie korka zbiornika płynu chłodniczego na gorącym silniku grozi poparzeniem!' },
+        { id: 'fc24', deck: 'Obsługa techniczna pod maską', front: 'Jak sprawdzić poziom płynu do spryskiwaczy?', back: 'Wskazać zbiornik (niebieski korek z symbolem szyby i wycieraczki) i wyjaśnić, że sprawdzamy przez uzupełnienie płynu pod korek (lub wizualnie / bagnetem przy korku).', note: 'Zbiornik spryskiwaczy zazwyczaj nie posiada podziałki MIN-MAX.' },
+        { id: 'fc25', deck: 'Obsługa techniczna pod maską', front: 'Jak włączyć i sprawdzić światła cofania oraz światła STOP na egzaminie?', back: 'Przekręcić kluczyk (włączyć zapłon, nie trzeba odpalać silnika): dla cofania wrzucić bieg wsteczny (R); dla STOP nacisnąć pedał hamulca (egzaminator potwierdza z tyłu).', note: 'Światła przeciwmgłowe tylne wymagają włączonych świateł mijania lub drogowych.' }
+      ];
+
+      /* ---------------------------------------------------------------------
+       * 4. PRACTICAL EXAM INSPECTION & CHECKLIST DATA
+       * --------------------------------------------------------------------- */
+      const INSPECTION_ITEMS = [
+        {
+          id: 'oil',
+          num: 1,
+          group: 'fluid',
+          title: 'Poziom oleju w silniku',
+          location: 'Bagnet (miarka oleju) zazwyczaj z żółtym lub pomarańczowym uchwytem przy bloku silnika.',
+          howToCheck: 'Na wyłączonym, przestudzonym silniku i równym podłożu: wyjmujemy bagnet, wycieramy go do sucha, wkładamy z powrotem do oporu, ponownie wyjmujemy i sprawdzamy ślad oleju.',
+          correctState: 'Poziom oleju musi znajdować się pomiędzy oznaczeniami MIN a MAX na miarce.',
+          tip: 'Nigdy nie mów egzaminatorowi, że sprawdzasz olej na włączonym silniku!'
+        },
+        {
+          id: 'coolant',
+          num: 2,
+          group: 'fluid',
+          title: 'Poziom płynu chłodniczego',
+          location: 'Półprzezroczysty zbiorniczek wyrównawczy (zwykle różowy, zielony lub niebieski płyn wewnątrz).',
+          howToCheck: 'Sprawdzamy wzrokowo na ściankach zbiorniczka (można lekko poruszyć pojazdem, aby zobaczyć lustro płynu).',
+          correctState: 'Poziom płynu pomiędzy kreskami MIN i MAX (najlepiej na zimnym silniku).',
+          tip: 'Nie odkręcamy korka na ciepłym silniku — układ jest pod ciśnieniem.'
+        },
+        {
+          id: 'brake',
+          num: 3,
+          group: 'fluid',
+          title: 'Poziom płynu hamulcowego',
+          location: 'Mały zbiorniczek blisko ściany grodziowej (po stronie kierowcy, nad pompą hamulcową) z symbolem (!).',
+          howToCheck: 'Sprawdzamy wzrokowo przez półprzezroczystą obudowę zbiorniczka.',
+          correctState: 'Poziom płynu musi mieścić się pomiędzy wskaźnikami MIN i MAX.',
+          tip: 'Zbyt niski poziom może oznaczać zużycie klocków hamulcowych lub wyciek w układzie.'
+        },
+        {
+          id: 'washer',
+          num: 4,
+          group: 'fluid',
+          title: 'Poziom płynu do spryskiwaczy',
+          location: 'Zbiornik z niebieskim (lub czarnym) korkiem oznaczonym symbolem przedniej szyby i fontanny.',
+          howToCheck: 'Otwieramy korek wlewu i sprawdzamy wzrokowo lub uzupełniamy płyn aż pojawi się w szyjce wlewu.',
+          correctState: 'Płyn powinien być widoczny w zbiorniku / uzupełniony do pełna.',
+          tip: 'To jedyny zbiornik, w którym nie ma podziałki MIN-MAX.'
+        },
+        {
+          id: 'horn',
+          num: 5,
+          group: 'fluid',
+          title: 'Działanie sygnału dźwiękowego',
+          location: 'Przycisk z symbolem trąbki na środku koła kierownicy.',
+          howToCheck: 'Naciskamy środek kierownicy (w niektórych autach wymagany jest włączony zapłon).',
+          correctState: 'Wyraźny, ciągły dźwięk klaksonu słyszalny na zewnątrz pojazdu.',
+          tip: 'Krótkie naciśnięcie w zupełności wystarczy do prezentacji.'
+        },
+        {
+          id: 'front_lights',
+          num: 6,
+          group: 'lights',
+          title: 'Światła pozycyjne, mijania i drogowe',
+          location: 'Przełącznik świateł po lewej stronie deski rozdzielczej lub w lewej manetce przy kierownicy.',
+          howToCheck: 'Pozycyjne działają bez zapłonu; mijania wymagają włączonego zapłonu; drogowe (niebieska kontrolka) włączamy odpychając lewą manetkę przy włączonych światłach mijania.',
+          correctState: 'Wszystkie żarówki z przodu (i pozycyjne z tyłu) świecą prawidłowo, na desce świecą właściwe kontrolki.',
+          tip: 'Pamiętaj, by po prezentacji świateł drogowych wrócić do świateł mijania!'
+        },
+        {
+          id: 'blinkers',
+          num: 7,
+          group: 'lights',
+          title: 'Kierunkowskazy oraz światła awaryjne',
+          location: 'Lewa manetka przy kierownicy (kierunkowskazy) oraz czerwony przycisk z trójkątem na konsoli środkowej (awaryjne).',
+          howToCheck: 'Kierunkowskazy działają na włączonym zapłonie; światła awaryjne działają nawet bez kluczyka w stacyjce.',
+          correctState: 'Pulsujące pomarańczowe światła z przodu, z boku i z tyłu pojazdu.',
+          tip: 'Sprawdź oba kierunkowskazy (lewy i prawy) oraz awaryjne.'
+        },
+        {
+          id: 'rear_lights',
+          num: 8,
+          group: 'lights',
+          title: 'Światła STOP, cofania, przeciwmgłowe tylne i tablicy',
+          location: 'Pedał hamulca (STOP), bieg wsteczny R (cofania), przełącznik przeciwmgłowych tylnych, podświetlenie tablicy.',
+          howToCheck: 'Włączamy zapłon: naciskamy hamulec (STOP — egzaminator patrzy z tyłu), wrzucamy wsteczny (białe światło cofania), włączamy mijania + przeciwmgłowe tylne (czerwone mocne światło z tyłu) oraz pozycyjne (podświetlenie tablicy).',
+          correctState: 'Wszystkie wskazane lampy z tyłu pojazdu świecą prawidłowo.',
+          tip: 'Światła przeciwmgłowe tylne nie włączą się, jeśli nie masz włączonych świateł mijania!'
+        }
+      ];
+
+      const PRACTICAL_CHECKLIST = [
+        { id: 'p1', area: 'Plac manewrowy', title: 'Przygotowanie do jazdy (fotel, zagłówek, lusterka, pasy, drzwi)', desc: 'Zawsze w tej kolejności przed uruchomieniem silnika.' },
+        { id: 'p2', area: 'Plac manewrowy', title: 'Jazda pasem ruchu do przodu i do tyłu („Łuk”)', desc: 'Płynna jazda bez zatrzymywania na łuku, brak najechania na linie i potrącenia pachołków. Zatrzymanie w polu zatrzymania.' },
+        { id: 'p3', area: 'Plac manewrowy', title: 'Ruszanie z miejsca do przodu na wzniesieniu („Górka”)', desc: 'Zaciągnięcie hamulca ręcznego, dodanie gazu do ok. 2000 obr./min, znalezienie punktu brania sprzęgła i płynne opuszczenie ręcznego bez stoczenia się auta (> 0,2 m) i zgaśnięcia silnika.' },
+        { id: 'p4', area: 'Ruch drogowy', title: 'Parkowanie prostopadłe (wjazd przodem lub tyłem)', desc: 'Włączenie kierunkowskazu przed manewrem, zachowanie bezpiecznych odstępów od sąsiednich aut, zmieszczenie się w liniach stanowiska.' },
+        { id: 'p5', area: 'Ruch drogowy', title: 'Parkowanie skośne (wjazd przodem)', desc: 'Sygnalizowanie manewru, płynny wjazd pod odpowiednim kątem, wyprostowanie kół po zaparkowaniu.' },
+        { id: 'p6', area: 'Ruch drogowy', title: 'Parkowanie równoległe (wjazd tyłem między dwa pojazdy)', desc: 'Zatrzymanie równolegle do auta przed luką, cofanie na skręconych kołach, wyprostowanie w odpowiednim momencie.' },
+        { id: 'p7', area: 'Ruch drogowy', title: 'Zawracanie na drodze jednojezdniowej dwukierunkowej', desc: 'Z wykorzystaniem infrastruktury (brama, wjazd) lub z użyciem biegu wstecznego („na trzy”) — szczególna uwaga na ruch z obu stron i pieszych.' },
+        { id: 'p8', area: 'Ruch drogowy', title: 'Przejazd przez rondo (skrzyżowanie o ruchu okrężnym)', desc: 'Prawidłowe zajęcie pasa przed rondem, brak kierunkowskazu przy wjeździe (chyba że jedziemy w lewo na małym rondzie wg lokalnej praktyki, ale obowiązkowo prawy kierunkowskaz przy zjeździe z ronda!).' },
+        { id: 'p9', area: 'Ruch drogowy', title: 'Przejazd przez przejazd kolejowy / tramwajowy', desc: 'Zwolnienie, upewnienie się wzrokiem w lewo i w prawo nawet przy podniesionych rogatkach, zakaz wjazdu bez miejsca za przejazdem.' },
+        { id: 'p10', area: 'Ruch drogowy', title: 'Hamowanie awaryjne / we wskazanym miejscu', desc: 'Zatrzymanie pojazdu w miejscu wyznaczonym przez egzaminatora (np. przed słupkiem lub znakiem) z użyciem hamulca roboczego i redukcją biegów.' }
+      ];
+
+      /* ---------------------------------------------------------------------
+       * 5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       * --------------------------------------------------------------------- */
+      const STORAGE_KEY = 'prawo_jazdy_2026_state_v1';
+      let appState = {
+        theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+        activeTab: 'theory',
+        quizAnswers: {}, // { [questionId]: { selected: number, isCorrect: boolean } }
+        flashcards: {},  // { [cardId]: 'hard' | 'medium' | 'mastered' }
+        practicalDone: {} // { [taskId]: boolean }
+      };
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            appState = { ...appState, ...parsed };
+          }
+        } catch (e) {
+          console.warn('Nie udało się odczytać stanu z localStorage:', e);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {
+          console.warn('Nie udało się zapisać stanu w localStorage:', e);
+        }
+        updateHeaderStats();
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = {
+          info: 'bg-slate-900 text-white border-slate-700 dark:bg-slate-800',
+          success: 'bg-emerald-600 text-white border-emerald-500',
+          warning: 'bg-amber-500 text-slate-950 border-amber-400'
+        };
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      /* ---------------------------------------------------------------------
+       * 6. THEME & NAVIGATION TABS
+       * --------------------------------------------------------------------- */
+      function applyTheme() {
+        const html = document.documentElement;
+        if (appState.theme === 'dark') {
+          html.classList.add('dark');
+        } else {
+          html.classList.remove('dark');
+        }
+      }
+
+      function switchTab(tabName) {
+        appState.activeTab = tabName;
+        saveState();
+
+        document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+        const activeSection = document.getElementById(`tab-${tabName}`);
+        if (activeSection) activeSection.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isTarget = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-blue-600', isTarget);
+          btn.classList.toggle('text-white', isTarget);
+          btn.classList.toggle('shadow-sm', isTarget);
+          btn.classList.toggle('text-slate-600', !isTarget);
+          btn.classList.toggle('dark:text-slate-300', !isTarget);
+          btn.classList.toggle('hover:bg-slate-200/70', !isTarget);
+          btn.classList.toggle('dark:hover:bg-slate-800', !isTarget);
+        });
+      }
+
+      function updateHeaderStats() {
+        const answeredCount = Object.keys(appState.quizAnswers).length;
+        const masteredCount = Object.values(appState.flashcards).filter(v => v === 'mastered').length;
+        document.getElementById('header-quiz-stat').textContent = `${answeredCount}/${QUESTIONS.length}`;
+        document.getElementById('header-flash-stat').textContent = `${masteredCount}/${FLASHCARDS.length}`;
+      }
+
+      /* ---------------------------------------------------------------------
+       * 7. MODULE 1: STUDY MODE & WORD EXAM SIMULATOR
+       * --------------------------------------------------------------------- */
+      let selectedCategory = 'Wszystkie';
+      let currentStudyIndex = 0;
+
+      const CATEGORIES = [
+        'Wszystkie',
+        'Przepisy ogólne i zmiany 2026',
+        'Pierwszeństwo i skrzyżowania',
+        'Znaki i sygnały drogowe',
+        'Prędkość i odstępy',
+        'Przejazdy kolejowe i tunele',
+        'Pierwsza pomoc i obsługa pojazdu'
+      ];
+
+      function getFilteredQuestions() {
+        if (selectedCategory === 'Wszystkie') return QUESTIONS;
+        return QUESTIONS.filter(q => q.category === selectedCategory);
+      }
+
+      function renderCategoryPills() {
+        const container = document.getElementById('category-pills');
+        container.innerHTML = '';
+        CATEGORIES.forEach(cat => {
+          const count = cat === 'Wszystkie' ? QUESTIONS.length : QUESTIONS.filter(q => q.category === cat).length;
+          const active = cat === selectedCategory;
+          const btn = document.createElement('button');
+          btn.className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
+            active
+              ? 'bg-slate-900 text-white border-slate-900 dark:bg-blue-600 dark:border-blue-600 shadow-sm'
+              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/70 dark:hover:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+          }`;
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener('click', () => {
+            selectedCategory = cat;
+            currentStudyIndex = 0;
+            renderCategoryPills();
+            renderStudyWorkspace();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderStudyWorkspace() {
+        const list = getFilteredQuestions();
+        if (currentStudyIndex >= list.length) currentStudyIndex = 0;
+        const q = list[currentStudyIndex];
+
+        // Sidebar grid
+        const grid = document.getElementById('question-nav-grid');
+        grid.innerHTML = '';
+        let correctInCat = 0;
+        let answeredInCat = 0;
+
+        list.forEach((item, idx) => {
+          const ans = appState.quizAnswers[item.id];
+          if (ans) {
+            answeredInCat++;
+            if (ans.isCorrect) correctInCat++;
+          }
+          const btn = document.createElement('button');
+          const isCurrent = idx === currentStudyIndex;
+          let colorClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+          if (ans) {
+            colorClass = ans.isCorrect
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+              : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40';
+          }
+          btn.className = `h-9 rounded-lg text-xs font-bold border transition-all ${colorClass} ${
+            isCurrent ? 'ring-2 ring-blue-600 scale-105' : 'hover:opacity-80'
+          }`;
+          btn.textContent = idx + 1;
+          btn.addEventListener('click', () => {
+            currentStudyIndex = idx;
+            renderStudyWorkspace();
+          });
+          grid.appendChild(btn);
+        });
+
+        document.getElementById('filtered-count').textContent = list.length;
+        document.getElementById('category-accuracy').textContent =
+          answeredInCat > 0 ? `Skuteczność: ${Math.round((correctInCat / answeredInCat) * 100)}%` : '';
+
+        // Question details
+        document.getElementById('q-category-badge').textContent = q.category;
+        document.getElementById('q-points-badge').textContent = `Wartość: ${q.points} pkt`;
+        document.getElementById('q-new2026-badge').classList.toggle('hidden', !q.is2026);
+        document.getElementById('q-index-label').textContent = `Pytanie ${currentStudyIndex + 1} / ${list.length}`;
+
+        // Visual SVG
+        const visualBox = document.getElementById('q-visual-box');
+        if (q.visual && SVG_ASSETS[q.visual]) {
+          visualBox.classList.remove('hidden');
+          document.getElementById('q-svg-render').innerHTML = SVG_ASSETS[q.visual].svg;
+          document.getElementById('q-svg-caption').textContent = SVG_ASSETS[q.visual].caption;
+        } else {
+          visualBox.classList.add('hidden');
+        }
+
+        document.getElementById('q-text').textContent = q.text;
+
+        // Options
+        const optionsContainer = document.getElementById('q-options');
+        optionsContainer.innerHTML = '';
+        const savedAns = appState.quizAnswers[q.id];
+
+        q.options.forEach((optText, idx) => {
+          const letter = q.type === 'YESNO' ? (idx === 0 ? 'TAK' : 'NIE') : ['A', 'B', 'C'][idx];
+          const btn = document.createElement('button');
+          let btnStyle = 'bg-slate-50 hover:bg-blue-50/70 dark:bg-slate-800/70 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+
+          if (savedAns !== undefined) {
+            if (idx === q.correct) {
+              btnStyle = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500';
+            } else if (idx === savedAns.selected && !savedAns.isCorrect) {
+              btnStyle = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200 ring-1 ring-rose-500';
+            } else {
+              btnStyle = 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/60 dark:border-slate-800 opacity-60';
+            }
+          }
+
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${btnStyle}`;
+          btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+              ${letter}
+            </span>
+            <span class="text-sm sm:text-base font-semibold">${q.type === 'YESNO' ? (idx === 0 ? 'Tak, to prawda / można' : 'Nie, to zabronione / nieprawda') : optText}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            appState.quizAnswers[q.id] = {
+              selected: idx,
+              isCorrect: idx === q.correct
+            };
+            saveState();
+            renderStudyWorkspace();
+          });
+          optionsContainer.appendChild(btn);
+        });
+
+        // Explanation box
+        const expBox = document.getElementById('q-explanation');
+        if (savedAns !== undefined) {
+          expBox.classList.remove('hidden');
+          const ok = savedAns.isCorrect;
+          expBox.className = `mt-6 p-4 sm:p-5 rounded-2xl border transition-all ${
+            ok
+              ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100'
+              : 'bg-rose-50/90 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100'
+          }`;
+          const icon = document.getElementById('q-exp-icon');
+          icon.className = `w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm ${
+            ok ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+          }`;
+          icon.textContent = ok ? '✓' : '✕';
+          document.getElementById('q-exp-title').textContent = ok
+            ? `Poprawna odpowiedź! (+${q.points} pkt)`
+            : 'Niepoprawna odpowiedź — zapoznaj się z uzasadnieniem:';
+          document.getElementById('q-exp-body').textContent = q.explanation;
+          document.getElementById('q-exp-law').textContent = q.law;
+        } else {
+          expBox.classList.add('hidden');
+        }
+
+        // Prev / Next state
+        document.getElementById('prev-q-btn').disabled = currentStudyIndex === 0;
+        document.getElementById('next-q-btn').textContent =
+          currentStudyIndex === list.length - 1 ? 'Wróć do początku działu ↺' : 'Następne pytanie →';
+      }
+
+      /* --- WORD EXAM SIMULATOR LOGIC (32 QUESTIONS, 74 PTS, 25 MIN) --- */
+      let examState = {
+        active: false,
+        questions: [],
+        currentIndex: 0,
+        selectedOption: null,
+        userAnswers: [],
+        secondsLeft: 25 * 60,
+        timerId: null
+      };
+
+      function buildWordExamSet() {
+        // Real WORD structure: 20 basic (YES/NO) + 12 specialist (ABC) = 32 questions, total = 74 points
+        // Target weights: 10x3pt + 6x2pt + 4x1pt (=46pt) in Basic; 6x3pt + 4x2pt + 2x1pt (=28pt) in Specialist -> 46 + 28 = 74 pts!
+        const yesNoPool = QUESTIONS.filter(q => q.type === 'YESNO');
+        const abcPool = QUESTIONS.filter(q => q.type === 'ABC');
+
+        function sampleWithWeights(pool, count, weights) {
+          const result = [];
+          for (let i = 0; i < count; i++) {
+            const base = pool[i % pool.length];
+            result.push({
+              ...base,
+              examWeight: weights[i]
+            });
+          }
+          return result;
+        }
+
+        const basicWeights = [3,3,3,3,3,3,3,3,3,3, 2,2,2,2,2,2, 1,1,1,1]; // 46 pts
+        const specWeights = [3,3,3,3,3,3, 2,2,2,2, 1,1]; // 28 pts
+
+        const shuffledYN = [...yesNoPool].sort(() => Math.random() - 0.5);
+        const shuffledABC = [...abcPool].sort(() => Math.random() - 0.5);
+
+        const basicSet = sampleWithWeights(shuffledYN, 20, basicWeights);
+        const specSet = sampleWithWeights(shuffledABC, 12, specWeights);
+
+        return [...basicSet, ...specSet];
+      }
+
+      function startWordExam() {
+        if (examState.timerId) clearInterval(examState.timerId);
+        examState = {
+          active: true,
+          questions: buildWordExamSet(),
+          currentIndex: 0,
+          selectedOption: null,
+          userAnswers: [],
+          secondsLeft: 25 * 60,
+          timerId: null
+        };
+
+        document.getElementById('exam-intro-card').classList.add('hidden');
+        document.getElementById('exam-result-card').classList.add('hidden');
+        document.getElementById('exam-runner-card').classList.remove('hidden');
+
+        examState.timerId = setInterval(() => {
+          examState.secondsLeft--;
+          updateExamTimerDisplay();
+          if (examState.secondsLeft <= 0) {
+            finishWordExam(true);
+          }
+        }, 1000);
+
+        updateExamTimerDisplay();
+        renderExamQuestion();
+      }
+
+      function updateExamTimerDisplay() {
+        const mins = Math.floor(Math.max(0, examState.secondsLeft) / 60);
+        const secs = Math.max(0, examState.secondsLeft) % 60;
+        document.getElementById('exam-timer').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function renderExamQuestion() {
+        const idx = examState.currentIndex;
+        const q = examState.questions[idx];
+        examState.selectedOption = null;
+
+        const isBasic = idx < 20;
+        document.getElementById('exam-part-badge').textContent = isBasic
+          ? 'Część podstawowa (TAK / NIE)'
+          : 'Część specjalistyczna (A / B / C)';
+        document.getElementById('exam-progress-text').textContent = `Pytanie ${idx + 1} / 32`;
+        document.getElementById('exam-weight-badge').textContent = `Wartość: ${q.examWeight} pkt`;
+        document.getElementById('exam-progress-bar').style.width = `${((idx + 1) / 32) * 100}%`;
+
+        const visualBox = document.getElementById('exam-visual-box');
+        if (q.visual && SVG_ASSETS[q.visual]) {
+          visualBox.classList.remove('hidden');
+          document.getElementById('exam-svg-render').innerHTML = SVG_ASSETS[q.visual].svg;
+          document.getElementById('exam-svg-caption').textContent = SVG_ASSETS[q.visual].caption;
+        } else {
+          visualBox.classList.add('hidden');
+        }
+
+        document.getElementById('exam-q-text').textContent = q.text;
+        const optionsDiv = document.getElementById('exam-options');
+        optionsDiv.innerHTML = '';
+
+        const nextBtn = document.getElementById('exam-next-btn');
+        nextBtn.disabled = true;
+        nextBtn.textContent = idx === 31 ? 'Zakończ egzamin i sprawdź wynik' : 'Zatwierdź i przejdź dalej →';
+
+        q.options.forEach((optText, optIdx) => {
+          const letter = q.type === 'YESNO' ? (optIdx === 0 ? 'TAK' : 'NIE') : ['A', 'B', 'C'][optIdx];
+          const btn = document.createElement('button');
+          btn.className = 'exam-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-blue-500 transition-all flex items-center gap-3.5';
+          btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">
+              ${letter}
+            </span>
+            <span class="text-sm sm:text-base font-semibold">${optText}</span>
+          `;
+          btn.addEventListener('click', () => {
+            examState.selectedOption = optIdx;
+            document.querySelectorAll('.exam-opt-btn').forEach((el, i) => {
+              el.classList.toggle('border-blue-600', i === optIdx);
+              el.classList.toggle('bg-blue-50', i === optIdx);
+              el.classList.toggle('dark:bg-blue-950/60', i === optIdx);
+            });
+            nextBtn.disabled = false;
+          });
+          optionsDiv.appendChild(btn);
+        });
+      }
+
+      function commitExamStep() {
+        if (examState.selectedOption === null) return;
+        const q = examState.questions[examState.currentIndex];
+        examState.userAnswers.push({
+          question: q,
+          selected: examState.selectedOption,
+          isCorrect: examState.selectedOption === q.correct
+        });
+
+        if (examState.currentIndex < 31) {
+          examState.currentIndex++;
+          renderExamQuestion();
+        } else {
+          finishWordExam(false);
+        }
+      }
+
+      function finishWordExam(timeExpired) {
+        if (examState.timerId) clearInterval(examState.timerId);
+        examState.active = false;
+
+        document.getElementById('exam-runner-card').classList.add('hidden');
+        document.getElementById('exam-result-card').classList.remove('hidden');
+
+        let earnedPoints = 0;
+        examState.userAnswers.forEach(item => {
+          if (item.isCorrect) earnedPoints += item.question.examWeight;
+        });
+
+        const passed = earnedPoints >= 68;
+        const banner = document.getElementById('exam-verdict-banner');
+        banner.className = `p-6 rounded-2xl text-center border ${
+          passed
+            ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100'
+            : 'bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100'
+        }`;
+
+        banner.innerHTML = `
+          <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold mb-2 ${
+            passed ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+          }">
+            ${timeExpired ? 'CZAS UPŁYNĄŁ • ' : ''}${passed ? 'WYNIK POZYTYWNY (ZDAŁEŚ!)' : 'WYNIK NEGATYWNY'}
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold my-1">${earnedPoints} / 74 pkt</div>
+          <p class="text-xs sm:text-sm opacity-85">Wymagany próg zaliczenia egzaminu teoretycznego w WORD wynosi <strong>68 punktów</strong>.</p>
+        `;
+
+        const reviewList = document.getElementById('exam-review-list');
+        reviewList.innerHTML = '';
+        examState.userAnswers.forEach((item, i) => {
+          const div = document.createElement('div');
+          div.className = `p-4 rounded-xl border text-xs sm:text-sm ${
+            item.isCorrect
+              ? 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800'
+              : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/60'
+          }`;
+          div.innerHTML = `
+            <div class="flex items-center justify-between font-bold mb-1">
+              <span>${i + 1}. ${item.question.text}</span>
+              <span class="${item.isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} shrink-0 ml-2">
+                ${item.isCorrect ? `+${item.question.examWeight} pkt` : `0 / ${item.question.examWeight} pkt`}
+              </span>
+            </div>
+            <div class="text-xs opacity-85">
+              Twoja odpowiedź: <strong>${item.question.options[item.selected]}</strong> •
+              Poprawna: <strong class="text-emerald-700 dark:text-emerald-400">${item.question.options[item.question.correct]}</strong>
+            </div>
+            ${!item.isCorrect ? `<p class="text-xs mt-1.5 text-slate-600 dark:text-slate-300">${item.question.explanation}</p>` : ''}
+          `;
+          reviewList.appendChild(div);
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+       * 8. MODULE 2: 3D FLASHCARDS WITH SPACED REPETITION
+       * --------------------------------------------------------------------- */
+      const DECKS = [
+        'Wszystkie fiszki',
+        'Nowości w przepisach 2026',
+        'Znaki drogowe (z SVG)',
+        'Limity prędkości i odstępy',
+        'Mandaty i punkty karne',
+        'Obsługa techniczna pod maską'
+      ];
+      let selectedDeck = 'Wszystkie fiszki';
+      let currentCardIndex = 0;
+      let isCardFlipped = false;
+
+      function getFilteredDeck() {
+        const base = selectedDeck === 'Wszystkie fiszki'
+          ? FLASHCARDS
+          : FLASHCARDS.filter(c => c.deck === selectedDeck);
+        // Sort by spaced repetition priority: hard -> medium -> unrated -> mastered
+        const weight = { hard: 0, medium: 1, undefined: 2, mastered: 3 };
+        return [...base].sort((a, b) => (weight[appState.flashcards[a.id]] ?? 2) - (weight[appState.flashcards[b.id]] ?? 2));
+      }
+
+      function renderFlashcardDecks() {
+        const container = document.getElementById('flashcard-decks');
+        container.innerHTML = '';
+        DECKS.forEach(deck => {
+          const active = deck === selectedDeck;
+          const btn = document.createElement('button');
+          btn.className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
+            active
+              ? 'bg-slate-900 text-white border-slate-900 dark:bg-blue-600 dark:border-blue-600 shadow-sm'
+              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/70 dark:hover:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+          }`;
+          btn.textContent = deck;
+          btn.addEventListener('click', () => {
+            selectedDeck = deck;
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            renderFlashcardDecks();
+            renderActiveFlashcard();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderActiveFlashcard() {
+        const deck = getFilteredDeck();
+        if (currentCardIndex >= deck.length) currentCardIndex = 0;
+        if (currentCardIndex < 0) currentCardIndex = deck.length - 1;
+        const card = deck[currentCardIndex];
+
+        // Mastery meter for selected deck
+        const masteredCount = deck.filter(c => appState.flashcards[c.id] === 'mastered').length;
+        const pct = deck.length ? Math.round((masteredCount / deck.length) * 100) : 0;
+        document.getElementById('deck-mastery-label').textContent = `${pct}% (${masteredCount}/${deck.length})`;
+        document.getElementById('deck-mastery-bar').style.width = `${pct}%`;
+
+        // Flip state
+        const inner = document.getElementById('flashcard-inner');
+        inner.classList.toggle('rotate-y-180', isCardFlipped);
+
+        document.getElementById('fc-counter').textContent = `Karta ${currentCardIndex + 1} z ${deck.length}`;
+        document.getElementById('fc-deck-tag').textContent = card.deck;
+
+        const status = appState.flashcards[card.id];
+        const statusBadge = document.getElementById('fc-status-badge');
+        if (status === 'mastered') {
+          statusBadge.textContent = 'Umiem na 100%';
+          statusBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold';
+        } else if (status === 'medium') {
+          statusBadge.textContent = 'W trakcie nauki';
+          statusBadge.className = 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold';
+        } else if (status === 'hard') {
+          statusBadge.textContent = 'Do powtórki';
+          statusBadge.className = 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold';
+        } else {
+          statusBadge.textContent = 'Nowa karta';
+          statusBadge.className = 'px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        }
+
+        const svgBox = document.getElementById('fc-front-svg');
+        if (card.svg && SVG_ASSETS[card.svg]) {
+          svgBox.classList.remove('hidden');
+          svgBox.innerHTML = SVG_ASSETS[card.svg].svg;
+        } else {
+          svgBox.classList.add('hidden');
+        }
+
+        document.getElementById('fc-front-text').textContent = card.front;
+        document.getElementById('fc-back-text').textContent = card.back;
+        document.getElementById('fc-back-note').textContent = card.note;
+      }
+
+      /* ---------------------------------------------------------------------
+       * 9. MODULE 3: PRACTICAL EXAM INSPECTOR & CHECKLIST
+       * --------------------------------------------------------------------- */
+      let selectedInspectionId = 'oil';
+
+      function renderInspectionPanel() {
+        const item = INSPECTION_ITEMS.find(i => i.id === selectedInspectionId) || INSPECTION_ITEMS[0];
+
+        // Pills
+        const pillsContainer = document.getElementById('inspection-pills');
+        pillsContainer.innerHTML = '';
+        INSPECTION_ITEMS.forEach(entry => {
+          const active = entry.id === item.id;
+          const btn = document.createElement('button');
+          btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
+            active
+              ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+              : 'bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+          }`;
+          btn.textContent = `${entry.num}. ${entry.title}`;
+          btn.addEventListener('click', () => {
+            selectedInspectionId = entry.id;
+            renderInspectionPanel();
+          });
+          pillsContainer.appendChild(btn);
+        });
+
+        // Detail card
+        const detailCard = document.getElementById('inspection-detail-card');
+        detailCard.innerHTML = `
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">${item.num}</span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                ${item.group === 'fluid' ? 'Zestaw 1: Płyny / Sygnał' : 'Zestaw 2: Oświetlenie pojazdu'}
+              </span>
+              <h3 class="text-lg font-extrabold">${item.title}</h3>
+            </div>
+          </div>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <strong class="block text-slate-900 dark:text-white mb-0.5">Gdzie wskazać egzaminatorowi:</strong>
+              <span class="text-slate-600 dark:text-slate-300">${item.location}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <strong class="block text-slate-900 dark:text-white mb-0.5">Jak prawidłowo sprawdzić / włączyć:</strong>
+              <span class="text-slate-600 dark:text-slate-300">${item.howToCheck}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60">
+              <strong class="block text-emerald-800 dark:text-emerald-300 mb-0.5">Prawidłowy stan / wynik:</strong>
+              <span class="text-emerald-900 dark:text-emerald-200">${item.correctState}</span>
+            </div>
+            <p class="text-xs text-amber-700 dark:text-amber-300 font-medium">💡 Wskazówka egzaminacyjna: ${item.tip}</p>
+          </div>
+        `;
+      }
+
+      function drawPracticalTasks() {
+        const fluids = INSPECTION_ITEMS.filter(i => i.group === 'fluid');
+        const lights = INSPECTION_ITEMS.filter(i => i.group === 'lights');
+        const task1 = fluids[Math.floor(Math.random() * fluids.length)];
+        const task2 = lights[Math.floor(Math.random() * lights.length)];
+
+        const banner = document.getElementById('drawn-tasks-banner');
+        banner.classList.remove('hidden');
+        banner.innerHTML = [task1, task2].map((t, idx) => `
+          <div class="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase text-blue-600 dark:text-blue-400">Wylosowane zadanie ${idx + 1}</span>
+              <h4 class="font-bold text-sm sm:text-base mt-0.5">${t.title}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${t.correctState}</p>
+            </div>
+            <button data-inspect="${t.id}" class="inspect-drawn-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shrink-0">
+              Pokaż opis
+            </button>
+          </div>
+        `).join('');
+
+        banner.querySelectorAll('.inspect-drawn-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedInspectionId = btn.dataset.inspect;
+            renderInspectionPanel();
+          });
+        });
+
+        selectedInspectionId = task1.id;
+        renderInspectionPanel();
+        showToast('Wylosowano 2 zadania z obsługi pojazdu!', 'success');
+      }
+
+      function renderPracticalChecklist() {
+        const container = document.getElementById('practical-checklist');
+        container.innerHTML = '';
+        let doneCount = 0;
+
+        PRACTICAL_CHECKLIST.forEach(task => {
+          const checked = !!appState.practicalDone[task.id];
+          if (checked) doneCount++;
+
+          const label = document.createElement('label');
+          label.className = `flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all ${
+            checked
+              ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800/70'
+              : 'bg-slate-50/80 hover:bg-slate-100/80 dark:bg-slate-800/50 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700/70'
+          }`;
+          label.innerHTML = `
+            <input type="checkbox" ${checked ? 'checked' : ''} class="mt-1 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs sm:text-sm font-bold ${checked ? 'line-through opacity-75' : ''}">${task.title}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300">${task.area}</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${task.desc}</p>
+            </div>
+          `;
+          label.querySelector('input').addEventListener('change', e => {
+            appState.practicalDone[task.id] = e.target.checked;
+            saveState();
+            renderPracticalChecklist();
+          });
+          container.appendChild(label);
+        });
+
+        document.getElementById('practical-progress-badge').textContent = `${doneCount}/${PRACTICAL_CHECKLIST.length}`;
+      }
+
+      /* ---------------------------------------------------------------------
+       * 10. EVENT LISTENERS & INITIALIZATION
+       * --------------------------------------------------------------------- */
+      function bindEvents() {
+        // Theme toggle
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+          appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          saveState();
+        });
+
+        // Navigation tabs
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Reset progress modal
+        const modal = document.getElementById('confirm-modal');
+        document.getElementById('reset-progress-btn').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+        document.getElementById('confirm-cancel').addEventListener('click', () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        document.getElementById('confirm-accept').addEventListener('click', () => {
+          appState.quizAnswers = {};
+          appState.flashcards = {};
+          appState.practicalDone = {};
+          saveState();
+          renderStudyWorkspace();
+          renderActiveFlashcard();
+          renderPracticalChecklist();
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          showToast('Wszystkie postępy nauki zostały wyczyszczone.', 'info');
+        });
+
+        // Theory Mode Switch (Study vs WORD Exam)
+        const studyBtn = document.getElementById('mode-study-btn');
+        const examBtn = document.getElementById('mode-exam-btn');
+        studyBtn.addEventListener('click', () => {
+          if (examState.timerId) clearInterval(examState.timerId);
+          studyBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow-sm shadow-blue-600/25 transition-all';
+          examBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-all flex items-center gap-2';
+          document.getElementById('study-filters').classList.remove('hidden');
+          document.getElementById('study-workspace').classList.remove('hidden');
+          document.getElementById('exam-workspace').classList.add('hidden');
+        });
+
+        examBtn.addEventListener('click', () => {
+          examBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow-sm shadow-blue-600/25 transition-all flex items-center gap-2';
+          studyBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-all';
+          document.getElementById('study-filters').classList.add('hidden');
+          document.getElementById('study-workspace').classList.add('hidden');
+          document.getElementById('exam-workspace').classList.remove('hidden');
+          document.getElementById('exam-intro-card').classList.remove('hidden');
+          document.getElementById('exam-runner-card').classList.add('hidden');
+          document.getElementById('exam-result-card').classList.add('hidden');
+        });
+
+        // Study Prev/Next
+        document.getElementById('prev-q-btn').addEventListener('click', () => {
+          if (currentStudyIndex > 0) {
+            currentStudyIndex--;
+            renderStudyWorkspace();
+          }
+        });
+        document.getElementById('next-q-btn').addEventListener('click', () => {
+          const list = getFilteredQuestions();
+          currentStudyIndex = (currentStudyIndex + 1) % list.length;
+          renderStudyWorkspace();
+        });
+
+        // WORD Exam controls
+        document.getElementById('start-exam-btn').addEventListener('click', startWordExam);
+        document.getElementById('retry-exam-btn').addEventListener('click', startWordExam);
+        document.getElementById('exam-next-btn').addEventListener('click', commitExamStep);
+        document.getElementById('abort-exam-btn').addEventListener('click', () => finishWordExam(false));
+        document.getElementById('back-to-study-btn').addEventListener('click', () => studyBtn.click());
+
+        // Flashcards flip & rating
+        document.getElementById('flashcard-wrapper').addEventListener('click', () => {
+          isCardFlipped = !isCardFlipped;
+          document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isCardFlipped);
+        });
+
+        document.querySelectorAll('.fc-rate-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const deck = getFilteredDeck();
+            const card = deck[currentCardIndex];
+            appState.flashcards[card.id] = btn.dataset.rate;
+            saveState();
+            isCardFlipped = false;
+            currentCardIndex = (currentCardIndex + 1) % deck.length;
+            renderActiveFlashcard();
+          });
+        });
+
+        document.getElementById('fc-prev-btn').addEventListener('click', () => {
+          isCardFlipped = false;
+          currentCardIndex--;
+          renderActiveFlashcard();
+        });
+        document.getElementById('fc-next-btn').addEventListener('click', () => {
+          isCardFlipped = false;
+          currentCardIndex++;
+          renderActiveFlashcard();
+        });
+
+        // Spacebar flip shortcut on Flashcards tab
+        document.addEventListener('keydown', e => {
+          if (appState.activeTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+            e.preventDefault();
+            isCardFlipped = !isCardFlipped;
+            document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', isCardFlipped);
+          }
+        });
+
+        // Practical SVG hotspots & random draw
+        document.querySelectorAll('.car-hotspot').forEach(el => {
+          el.addEventListener('click', () => {
+            selectedInspectionId = el.dataset.part;
+            renderInspectionPanel();
+          });
+        });
+        document.getElementById('draw-practical-btn').addEventListener('click', drawPracticalTasks);
+      }
+
+      // Bootstrap
+      loadState();
+      applyTheme();
+      updateHeaderStats();
+      renderCategoryPills();
+      renderStudyWorkspace();
+      renderFlashcardDecks();
+      renderActiveFlashcard();
+      renderInspectionPanel();
+      renderPracticalChecklist();
+      bindEvents();
+      switchTab(appState.activeTab || 'theory');
+    })();
+  </script>
+</body>
+</html>
+```
